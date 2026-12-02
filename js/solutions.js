@@ -69,7 +69,7 @@
         },
 
         paper: {
-            label: 'Giấy & bìa carton',
+            label: 'Giấy và bìa carton',
 
             priority:
                 'Giảm in không cần thiết, sử dụng hai mặt và tái sử dụng trước khi chuyển giấy phù hợp sang dòng tái chế.',
@@ -99,7 +99,7 @@
         },
 
         metal: {
-            label: 'Kim loại & thủy tinh',
+            label: 'Kim loại và thủy tinh',
 
             priority:
                 'Ưu tiên tái sử dụng vật dụng còn an toàn và chuyển lon kim loại, chai lọ thủy tinh phù hợp tới hệ thống thu hồi.',
@@ -129,7 +129,7 @@
         },
 
         other: {
-            label: 'Rác nguy hại & rác khó tái chế khác',
+            label: 'Rác nguy hại và rác khó tái chế khác',
 
             priority:
                 'Ưu tiên nhận diện nguy cơ, không tự xử lý và chuyển giao cho điểm thu gom hoặc đơn vị phù hợp.',
@@ -537,7 +537,7 @@
             ">
 
                 <p class="eyebrow">
-                    SCIENCE BEHIND THE SOLUTION
+                    VẬN DỤNG KIẾN THỨC KHOA HỌC
                 </p>
 
                 <h2>Cơ sở khoa học của giải pháp</h2>
