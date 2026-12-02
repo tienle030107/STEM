@@ -880,3 +880,39 @@ footer {
         transition: none !important;
     }
 }
+/* LUU Y AN TOAN STEM */
+
+.side-note {
+    background: linear-gradient(
+        135deg, #e2f2e3, #f1f8ec
+    );
+    border: 1px solid #d2e5d3;
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.side-note h3 {
+    color: #176b50;
+    font-size: 16px;
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+.safety-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.safety-item span {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.safety-item p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #345448;
+    margin: 0;
+}
