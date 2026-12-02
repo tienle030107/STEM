@@ -620,20 +620,56 @@
       </p>
 <div class="form-grid">
 <label>
-        Phương án
-        <textarea id="design-plan" rows="3"></textarea>
+    Phương án
+    <textarea
+        id="design-plan"
+        rows="3"
+        placeholder="Ví dụ: khuyến khích học sinh mang bình hoặc ly cá nhân..."
+    ></textarea>
 </label>
+
 <label>
-        Tiêu chí kiểm thử
-        <textarea id="design-test" placeholder="Ví dụ: số ly dùng một lần mỗi ngày" rows="3"></textarea>
+    Tiêu chí kiểm thử
+    <textarea
+        id="design-test"
+        rows="3"
+        placeholder="Ví dụ: so sánh số ly dùng một lần trước và sau 2 tuần"
+    ></textarea>
 </label>
 </div>
+
+<p><strong>Kiểm tra phương án của bạn:</strong></p>
+
+<div class="form-grid">
+<label class="check">
+    <input id="design-reduce" type="checkbox"/>
+    Giảm lượng rác phát sinh ngay từ đầu
+</label>
+
+<label class="check">
+    <input id="design-safe" type="checkbox"/>
+    Đảm bảo vệ sinh và an toàn
+</label>
+
+<label class="check">
+    <input id="design-feasible" type="checkbox"/>
+    Có khả năng thực hiện trong trường học
+</label>
+
+<label class="check">
+    <input id="design-measure" type="checkbox"/>
+    Có chỉ số để đánh giá hiệu quả
+</label>
+</div>
+
+<div class="notice" id="design-result">
+    Viết phương án, xác định tiêu chí kiểm thử và đánh giá theo bốn tiêu chí trên.
+</div>
 <button class="btn primary" id="design-save">
-       Lưu giải pháp
-      </button>
+    Lưu giải pháp
+</button>
 </article>
 <details class="panel extra-tools" id="extra-school"><summary>Mở rộng: khảo sát trường học xanh</summary><section class="submodule" id="school">
-
 <div class="two-col">
 <article class="panel">
 <h2>
