@@ -47,7 +47,15 @@
 <p class="eyebrow">
      KHÔNG GIAN HỌC TẬP
     </p>
-<nav aria-label="Các module"><a href="#home"><span>00</span>Trang chủ</a><a href="#scan"><span>01</span>Nhận diện &amp; phân loại</a><a href="#decomp"><span>02</span>Tác động môi trường</a><a href="#solutions"><span>03</span>Giải pháp xanh</a><a href="#game"><span>04</span>Thử thách xanh</a><a href="#sources"><span>↗</span>Thư viện nguồn</a></nav>
+<nav aria-label="Các module">
+    <a href="#home"><span>00</span>Trang chủ</a>
+    <a href="#scan"><span>01</span>Nhận diện &amp; phân loại</a>
+    <a href="#decomp"><span>02</span>Tác động môi trường</a>
+    <a href="#solutions"><span>03</span>Giải pháp xanh</a>
+    <a href="#game"><span>04</span>Thử thách xanh</a>
+    <a href="#report"><span>✓</span>Kết quả &amp; hồ sơ</a>
+    <a href="#sources"><span>↗</span>Thư viện nguồn</a>
+</nav>
 <div class="side-note">
 <strong>
       Học từ dữ liệu thật
@@ -583,9 +591,6 @@
 <option value="metal">
           Kim loại
          </option>
-<option value="glass">
-          Thủy tinh
-         </option>
 </select>
 </label>
 <p>
@@ -611,66 +616,29 @@
        </p>
 </article>
 </div>
-
-<article class="panel" id="design-challenge">
+<article class="panel">
 <h2>
        Thử thách thiết kế giải pháp
       </h2>
-<p class="eyebrow">
-       TÌNH HUỐNG STEM
-      </p>
-<h3 id="design-challenge-title">
-       Giảm rác nhựa dùng một lần tại căn tin
-      </h3>
-<p id="design-challenge-text">
-       Căn tin trường phát sinh nhiều ly và ống hút nhựa dùng một lần mỗi ngày. Hãy thiết kế một phương án giúp giảm lượng rác này nhưng vẫn đảm bảo vệ sinh, thuận tiện và khả thi trong trường học.
-      </p>
-<div class="actions">
-<button class="btn" id="design-change" type="button">
-        Đổi thử thách ↻
-       </button>
-</div>
-<p class="hint" id="design-challenge-count">
-       Thử thách 1 / 5
+<p>
+       Căn tin trường phát sinh nhiều ly dùng một lần. Hãy thiết kế phương án giảm rác, cân nhắc vệ sinh, chi phí và tính thuận tiện.
       </p>
 <div class="form-grid">
 <label>
         Phương án
-        <textarea id="design-plan" rows="3" placeholder="Mô tả giải pháp mà nhóm bạn đề xuất..."></textarea>
+        <textarea id="design-plan" rows="3"></textarea>
 </label>
 <label>
         Tiêu chí kiểm thử
-        <textarea id="design-test" rows="3" placeholder="Ví dụ: so sánh lượng rác trước và sau khi áp dụng giải pháp trong 2 tuần"></textarea>
+        <textarea id="design-test" placeholder="Ví dụ: số ly dùng một lần mỗi ngày" rows="3"></textarea>
 </label>
 </div>
-<p><strong>Kiểm tra phương án của bạn:</strong></p>
-<div class="form-grid">
-<label class="check">
-<input id="design-reduce" type="checkbox"/>
-        Giảm lượng rác phát sinh ngay từ đầu
-       </label>
-<label class="check">
-<input id="design-safe" type="checkbox"/>
-        Đảm bảo vệ sinh và an toàn
-       </label>
-<label class="check">
-<input id="design-feasible" type="checkbox"/>
-        Có khả năng thực hiện trong trường học
-       </label>
-<label class="check">
-<input id="design-measure" type="checkbox"/>
-        Có chỉ số để đánh giá hiệu quả
-       </label>
-</div>
-<div class="notice" id="design-result">
-       Viết phương án, xác định tiêu chí kiểm thử và đánh giá theo bốn tiêu chí trên.
-      </div>
 <button class="btn primary" id="design-save">
        Lưu giải pháp
       </button>
 </article>
+<details class="panel extra-tools" id="extra-school" style="display:none">
 
-<details class="panel extra-tools" id="extra-school"><summary>Mở rộng: khảo sát trường học xanh</summary><section class="submodule" id="school">
 <div class="two-col">
 <article class="panel">
 <h2>
@@ -804,7 +772,24 @@
        Lưu phương án bố trí
       </button>
 </article>
-</section></details><details class="panel extra-tools" id="extra-report"><summary>Mở rộng: hồ sơ nghiên cứu STEM</summary><section class="submodule" id="report">
+</section>
+</details>
+
+<div class="actions">
+    <a class="btn primary" href="#report">
+        Xem kết quả học tập →
+    </a>
+</div>
+
+</section>
+
+<section class="view" hidden="" id="report">
+
+<div class="page-heading no-print">
+    <p class="eyebrow">HỒ SƠ HỌC TẬP STEM</p>
+    <h1>Kết quả &amp; hồ sơ nghiên cứu</h1>
+    <p>Xem lại các minh chứng đã lưu, tổng hợp kết quả thực nghiệm và hoàn thiện hồ sơ nghiên cứu.</p>
+</div>
 
 <article class="panel no-print">
 <div class="form-grid">
@@ -881,7 +866,7 @@
 <div id="report-sources">
 </div>
 </article>
-</section></details></section>
+</section>
 <!-- 06. KIEM CHUNG AI -->
 
 <!-- 07. TRUONG HOC XANH -->
@@ -926,7 +911,7 @@
 </script>
 <script defer="" src="js/carbon.js">
 </script>
-<script defer="" src="js/solution.js">
+<script defer="" src="js/solutions.js">
 </script>
 <script defer="" src="js/school.js">
 </script>
