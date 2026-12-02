@@ -689,6 +689,25 @@
         const confirmed =
             $('scan-confirm').checked;
 
+        // Neu AI chua dat nguong nhan dien,
+        // chi dong bo sau khi nguoi dung xac nhan.
+
+        if (
+            last &&
+            last.accepted === false &&
+            !confirmed
+        ) {
+
+            scanContext = null;
+
+            syncAll('unknown', true);
+
+            syncButtons();
+
+            return;
+        }
+
+
 
         if (x.id === 'unknown') {
 
