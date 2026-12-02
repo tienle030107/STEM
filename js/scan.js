@@ -283,25 +283,76 @@
     );
 
 
+  
     const clearPrediction = () => {
+
+        last = null;
+
+        $('prediction-list').innerHTML = '';
+
+        $('scan-confirm').checked = false;
+
+        refresh();
+    };
+
+
+    const setImage = async (url) => {
+
+        const version = ++imageVersion;
+
+        image = null;
+
+        $('predict').disabled = true;
+
+        $('scan-item').value = 'unknown';
+
+        resetDetails();
+
+        clearPrediction();
+
         const im = new Image();
+
         im.alt = 'Ảnh vật dụng đang khảo sát';
+
         im.src = url;
+
         try {
+
             await im.decode();
-            if (version !== imageVersion)
+
+            if (version !== imageVersion) {
                 return;
+            }
+
             image = im;
+
             $('scan-preview').replaceChildren(im);
-            $('predict').disabled = !model || predicting;
-            $('ai-message').textContent = model ? 'Ảnh đã sẵn sàng. Đang nhận diện...' : 'Ảnh đã tải. Nạp mô hình hoặc xác nhận thủ công.';
+
+            $('predict').disabled =
+                !model || predicting;
+
+            $('ai-message').textContent = model
+
+                ? 'Ảnh đã sẵn sàng. Đang nhận diện...'
+
+                : 'Ảnh đã tải. Nạp mô hình hoặc xác nhận thủ công.';
+
             refresh();
-            if (model) enqueuePrediction();
-        }
-        catch (_) {
-            E.toast('Không đọc được ảnh. Hãy thử JPG hoặc PNG.');
+
+            if (model) {
+                enqueuePrediction();
+            }
+
+        } catch (_) {
+
+            E.toast(
+                'Không đọc được ảnh. Hãy thử JPG hoặc PNG.'
+            );
         }
     };
+
+
+
     const stopCamera = () => {
         stream?.getTracks().forEach(t => t.stop());
         stream = null;
