@@ -1532,3 +1532,23 @@ input[type="range"] {
 #decomp .scan-link a {
     color: #0b6b52 !important;
 }
+/* Thu gon khoang cach trong EcoImpact */
+
+#impact-profile > h3 {
+    margin: 0 0 10px;
+}
+
+#impact-profile p {
+    color: #183b2b !important;
+    margin: 6px 0;
+}
+
+/* An huong dan trung lap khi chua co ket qua */
+#impact-profile:has(+ #impact-science-detail > .notice) > p {
+    display: none;
+}
+
+#impact-science-detail > .notice {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+}
