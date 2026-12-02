@@ -610,13 +610,16 @@
                     : ''
             }
 
-            <p>
-                <strong>Hành động cho vật dụng này:</strong>
-                ${esc(x.action)}
-            </p>
+<p>
+    <strong>Hành động cho vật dụng này:</strong>
+    ${esc(x.action)}
+</p>
 
-            <div class="form-grid">
+${scienceAdviceHTML(x)}
 
+<h2>Hướng dẫn xử lý và hành động xanh</h2>
+
+<div class="form-grid">
                 <div class="library-item">
                     <h3>1. Giải pháp ưu tiên</h3>
                     <p>${esc(p.priority)}</p>
