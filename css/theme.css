@@ -916,3 +916,598 @@ footer {
     color: #345448;
     margin: 0;
 }
+
+/* =====================================================
+   ECO SORT AI - COLORFUL STEM EDITION
+   Nang cap mau sac va trai nghiem thi giac
+   ===================================================== */
+
+@media screen {
+
+/* 01. NEN TOAN WEBSITE */
+
+body {
+    background:
+        radial-gradient(ellipse at 5% 0%,
+            #d5f5df, transparent 40%),
+        radial-gradient(ellipse at 95% 10%,
+            #d9edff, transparent 38%),
+        #f1f7f4;
+}
+
+.topbar {
+    border-bottom: 3px solid #70c99a;
+    background: rgba(255,255,255,.96);
+}
+
+.sidebar {
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #e3f3e8
+    );
+}
+
+
+/* 02. BANG MAU RIENG TUNG MODULE */
+
+#scan {
+    --module-accent: #075c98;
+    --module-bright: #0284c7;
+    --module-soft: #e1f4ff;
+    --module-border: #9ad7f5;
+}
+
+#decomp {
+    --module-accent: #a74315;
+    --module-bright: #c45110;
+    --module-soft: #fff0db;
+    --module-border: #f6c38a;
+}
+
+#solutions {
+    --module-accent: #086644;
+    --module-bright: #16804c;
+    --module-soft: #dcfce7;
+    --module-border: #95dca7;
+}
+
+#game {
+    --module-accent: #5925a9;
+    --module-bright: #7c3aed;
+    --module-soft: #f0e7ff;
+    --module-border: #cfb4f5;
+}
+
+
+/* 03. TIEU DE LON CUA CAC MODULE */
+
+:is(#scan, #decomp, #solutions, #game)
+.page-heading {
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        var(--module-accent),
+        var(--module-bright)
+    );
+
+    border: none;
+    border-radius: 25px;
+
+    padding: clamp(24px, 4vw, 42px);
+
+    box-shadow: 0 14px 32px #19372c20;
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.page-heading::before {
+
+    content: '';
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(
+            #ffffff25 1.5px,
+            transparent 1.5px
+        );
+
+    background-size: 22px 22px;
+
+    pointer-events: none;
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.page-heading h1 {
+
+    color: #ffffff;
+    font-weight: 800;
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.page-heading p {
+
+    color: #ffffff;
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.page-heading .eyebrow {
+
+    color: #ffffff;
+    letter-spacing: .17em;
+}
+
+
+/* 04. TRANG CHU NOI BAT */
+
+.hero {
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            #5dbb7870,
+            transparent 48%
+        ),
+        linear-gradient(
+            125deg,
+            #073b35,
+            #126b50 65%,
+            #207c51
+        );
+
+    border-radius: 30px;
+    box-shadow: 0 18px 40px #126b5035;
+}
+
+.hero em {
+    color: #bef264;
+}
+
+.hero .btn.primary {
+    background: #bef264;
+    color: #163b28;
+    border-color: #bef264;
+}
+
+.hero .btn.ghost {
+    background: #ffffff;
+    color: #5925a9;
+    border-color: #ffffff;
+}
+
+.hero .btn.ghost:hover {
+    background: #f0e7ff;
+}
+
+
+/* 05. CAC THE MODULE TAI TRANG CHU */
+
+.eco-module-card {
+
+    border: 1px solid var(--card-bg);
+    border-top: 6px solid var(--card-color);
+
+    background: linear-gradient(
+        145deg,
+        var(--card-bg),
+        #ffffff
+    );
+}
+
+.eco-module-card.scan {
+    --card-color: #075c98;
+    --card-bg: #d5efff;
+}
+
+.eco-module-card.impact {
+    --card-color: #a74315;
+    --card-bg: #ffe9c8;
+}
+
+.eco-module-card.solution {
+    --card-color: #086644;
+    --card-bg: #d4f8d9;
+}
+
+.eco-module-card.play {
+    --card-color: #5925a9;
+    --card-bg: #eaddff;
+}
+
+.eco-module-icon {
+
+    background: var(--card-bg);
+    border: 2px solid var(--card-color);
+
+    width: 62px;
+    height: 62px;
+    font-size: 32px;
+
+    transition: transform .25s ease;
+}
+
+.eco-module-card:hover .eco-module-icon {
+    transform: scale(1.10) rotate(-6deg);
+}
+
+
+/* 06. NAM NHOM CHAT THAI */
+
+.waste-row {
+
+    border-left: 5px solid var(--group-color);
+
+    background: linear-gradient(
+        110deg,
+        color-mix(
+            in srgb,
+            var(--group-color) 14%,
+            white
+        ),
+        #ffffff
+    );
+}
+
+.waste-row h3 {
+
+    color: #19372c;
+    font-weight: 750;
+}
+
+.waste-number {
+
+    box-shadow: 0 5px 12px #19372c20;
+}
+
+.waste-wheel-panel {
+
+    background: radial-gradient(
+        circle,
+        #d9f3e2,
+        #ffffff 75%
+    );
+}
+
+
+/* 07. CAC KHUNG NOI DUNG THEO MODULE */
+
+:is(#scan, #decomp, #solutions, #game)
+.panel {
+
+    border-color: var(--module-border);
+    border-top: 4px solid var(--module-bright);
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.panel h2 {
+
+    color: var(--module-accent);
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.panel .eyebrow {
+
+    color: var(--module-accent);
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.visual,
+
+:is(#scan, #decomp, #solutions, #game)
+.preview {
+
+    background: radial-gradient(
+        circle,
+        #ffffff,
+        var(--module-soft)
+    );
+
+    border: 1px solid var(--module-border);
+}
+
+
+/* 08. THE KIEN THUC KHOA HOC */
+
+#scan .sp-tile,
+#scan .sp-detail {
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #e1f4ff
+    );
+
+    border-left: 4px solid #0284c7;
+}
+
+#scan .sp-detail h4,
+#scan .sp-sources h4 {
+
+    color: #075c98;
+}
+
+#scan .sp-detail:nth-child(3n+2) {
+
+    background: #e9f8e6;
+    border-left-color: #16a34a;
+}
+
+#scan .sp-detail:nth-child(3n+3) {
+
+    background: #fff2da;
+    border-left-color: #c86a13;
+}
+
+
+/* 09. CAC THE TAC DONG MOI TRUONG */
+
+#decomp .impact-card {
+
+    --impact-color: #a74315;
+    --impact-bg: #fff0db;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        var(--impact-bg)
+    );
+
+    border-left: 4px solid var(--impact-color);
+}
+
+#decomp .impact-card:nth-child(1) {
+    --impact-color: #52752b;
+    --impact-bg: #edf8dd;
+}
+
+#decomp .impact-card:nth-child(2) {
+    --impact-color: #075c98;
+    --impact-bg: #dff3ff;
+}
+
+#decomp .impact-card:nth-child(3) {
+    --impact-color: #536579;
+    --impact-bg: #e7eef7;
+}
+
+#decomp .impact-card:nth-child(4) {
+    --impact-color: #08784b;
+    --impact-bg: #def8e8;
+}
+
+#decomp .impact-card:nth-child(5) {
+    --impact-color: #a72f49;
+    --impact-bg: #ffe8ee;
+}
+
+#decomp .impact-card:nth-child(6) {
+    --impact-color: #a74315;
+    --impact-bg: #ffecd6;
+}
+
+#decomp .impact-card h3 {
+    color: var(--impact-color);
+}
+
+#decomp .impact-icon {
+    background: var(--impact-bg);
+    border: 1px solid var(--impact-color);
+}
+
+
+/* 10. ECOSOLUTION - PHONG THI NGHIEM */
+
+#compost-lab {
+
+    border-top: 5px solid #65a30d;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f1fae8
+    );
+}
+
+#recycling-factory {
+
+    border-top: 5px solid #0284c7;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #eaf6ff
+    );
+}
+
+#design-challenge {
+
+    border-top: 5px solid #7c3aed;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f2eaff
+    );
+}
+
+#solutions .library-item {
+
+    background: #ffffff;
+    border-left: 4px solid #16804c;
+}
+
+#factory-options .btn {
+
+    background: #e1f4ff;
+    border-color: #9ad7f5;
+    color: #075c98;
+}
+
+#factory-options .btn:hover:not(:disabled) {
+
+    background: #bae6fd;
+    border-color: #0284c7;
+}
+
+
+/* 11. NUT BAM DOI MAU THEO MODULE */
+
+:is(#scan, #decomp, #solutions, #game)
+.btn.primary {
+
+    background: linear-gradient(
+        135deg,
+        var(--module-accent),
+        var(--module-bright)
+    );
+
+    color: #ffffff;
+    border-color: var(--module-accent);
+}
+
+:is(#scan, #decomp, #solutions, #game)
+.btn.primary:hover:not(:disabled) {
+
+    background: var(--module-accent);
+    box-shadow: 0 8px 20px #19372c25;
+}
+
+:is(#scan, #decomp, #solutions, #game)
+input[type="checkbox"],
+
+:is(#scan, #decomp, #solutions, #game)
+input[type="range"] {
+
+    accent-color: var(--module-accent);
+}
+
+
+/* 12. THANH TIEN DO VA SO LIEU */
+
+:is(#scan, #decomp, #solutions)
+.big-number {
+
+    color: var(--module-accent);
+}
+
+.metrics article:nth-child(1) {
+    background: #e0f5e5;
+    border-color: #a5d8b2;
+}
+
+.metrics article:nth-child(2) {
+    background: #e1f4ff;
+    border-color: #9ad7f5;
+}
+
+.metrics article:nth-child(3) {
+    background: #f0e7ff;
+    border-color: #cfb4f5;
+}
+
+
+/* 13. ECOPLAY - GIAO DIEN TRO CHOI */
+
+#game .ep-shell .ep-banner {
+
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            #a855f7,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #34206f,
+            #6230ae
+        );
+
+    border-radius: 25px;
+    box-shadow: 0 15px 35px #5925a930;
+}
+
+#game .ep-shell .ep-stat {
+
+    background: #ffffff18;
+    border: 1px solid #ffffff35;
+}
+
+#game .ep-shell .ep-level.active {
+
+    color: #5925a9;
+    background: #e9d9ff;
+    border-color: #7c3aed;
+}
+
+#game .ep-shell .ep-level.complete {
+
+    background: #5925a9;
+    color: #ffffff;
+}
+
+#game .ep-shell .ep-object {
+
+    background: radial-gradient(
+        circle,
+        #ffffff,
+        #e4d1ff
+    );
+
+    border-color: #cfb4f5;
+}
+
+#game .ep-shell #ep-progress-fill {
+
+    background: linear-gradient(
+        90deg,
+        #bef264,
+        #facc15
+    );
+}
+
+#game .ep-shell .ep-big-score {
+
+    color: #5925a9;
+}
+
+
+/* 14. HIEU UNG TUONG TAC */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .eco-module-card:hover {
+
+        transform: translateY(-6px);
+
+        box-shadow:
+            0 16px 32px #19372c20;
+    }
+
+    .waste-row:hover {
+
+        transform: translateX(5px);
+    }
+}
+
+
+/* 15. HAN CHE CHUYEN DONG KHI CAN */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+}
