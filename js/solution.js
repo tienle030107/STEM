@@ -162,6 +162,420 @@
     E.solutionProfiles = solutionProfiles;
 
     // =========================================================
+    // CO SO KHOA HOC CHO TUNG VAT DUNG
+    // =========================================================
+
+    Object.assign(E.data.sources, {
+        polymerScience: {
+            title: 'Chemical aspects of polymer recycling (2021)',
+            url: 'https://doi.org/10.1016/J.AIEPR.2021.06.002',
+            note: 'Cấu trúc polymer và cơ chế tái chế nhựa.'
+        },
+
+        glassScience: {
+            title: 'Glass Packaging Institute – Facts About Glass',
+            url: 'https://www.gpi.org/facts-about-glass',
+            note: 'Thành phần và quy trình thu hồi thủy tinh.'
+        },
+
+        batteryScience: {
+            title: 'US EPA – Used Household Batteries',
+            url: 'https://www.epa.gov/recycle/used-household-batteries',
+            note: 'Phân loại pin và rủi ro hóa học.'
+        },
+
+        compostScience: {
+            title: 'US EPA – Approaches to Composting',
+            url: 'https://www.epa.gov/sustainable-management-food/approaches-composting',
+            note: 'Cơ chế sinh học và điều kiện ủ compost.'
+        },
+
+        paperScience: {
+            title: 'BioResources – Assessing repulpability and fiber properties in recovered paper products',
+            url: 'https://bioresources.cnr.ncsu.edu/resources/assing-repulpability-and-fiber-properties-in-recovered-paper-products/'.replace('assing-', 'assessing-'),
+            note: 'Khả năng thu hồi và tính chất sợi giấy.'
+        }
+    });
+
+    const itemScience = {
+
+        // 1. NHUA
+
+        bottle: {
+            composition:
+                'Chai nước giải khát thường được sản xuất từ PET (polyethylene terephthalate). Đây là polymer có nhóm ester và vòng thơm trong mạch phân tử. Cần đọc ký hiệu trên chai để xác nhận.',
+
+            property:
+                'PET có độ bền cơ học tương đối cao, nhẹ và trong suốt. Dưới tác động của ánh sáng, nhiệt và ma sát, vật liệu có thể suy giảm tính chất và phân mảnh.',
+
+            mechanism:
+                'Trong tái chế cơ học, chai phù hợp được phân loại, làm sạch, nghiền thành mảnh và xử lý nhiệt để tạo nguyên liệu cho sản phẩm mới.',
+
+            reason:
+                'Phân loại đúng polymer và loại bỏ tạp chất giúp nâng cao chất lượng nguyên liệu tái chế. Giảm sử dụng chai dùng một lần còn giúp hạn chế nhu cầu sản xuất nhựa mới.',
+
+            sources: ['polymerScience', 'epaRecycle', 'noaa']
+        },
+
+        cup: {
+            composition:
+                'Ly và hộp nhựa có thể được làm từ PP, PET, PS hoặc các polymer khác. PP có nhóm methyl gắn bên cạnh mạch carbon.',
+
+            property:
+                'Tính chịu nhiệt, độ cứng và khả năng biến dạng phụ thuộc vào loại polymer và cấu trúc sản phẩm.',
+
+            mechanism:
+                'Nhựa nhiệt dẻo phù hợp có thể được phân loại, làm sạch và gia công lại bằng nhiệt trong điều kiện công nghiệp.',
+
+            reason:
+                'Dầu mỡ, thức ăn và các polymer không tương thích có thể làm giảm chất lượng tái chế. Dụng cụ dùng nhiều lần giúp giảm phát sinh chất thải tại nguồn.',
+
+            sources: ['polymerScience', 'epaRecycle', 'bank']
+        },
+
+        bag: {
+            composition:
+                'Túi nylon thông dụng thường được làm từ polyethylene (PE), có đơn vị lặp –CH₂–CH₂–. Thành phần cụ thể cần được xác nhận.',
+
+            property:
+                'Màng PE nhẹ, mềm, ít thấm nước và dễ bị gió cuốn đi. Túi có thể phân mảnh nhưng không nhanh chóng phân hủy sinh học.',
+
+            mechanism:
+                'Màng nhựa sạch có thể được thu hồi bằng dây chuyền phù hợp. Màng mỏng có thể gây vướng trong thiết bị phân loại thông thường.',
+
+            reason:
+                'Giảm sử dụng túi dùng một lần là giải pháp ưu tiên vì việc thu gom màng nhựa phân tán và nhiễm bẩn thường gặp nhiều khó khăn.',
+
+            sources: ['polymerScience', 'epaRecycle', 'noaa', 'bank']
+        },
+
+        foam: {
+            composition:
+                'Hộp xốp thường được làm từ polystyrene giãn nở (EPS), có cấu trúc chứa nhiều khoảng khí.',
+
+            property:
+                'Các khoảng khí giúp vật liệu nhẹ và cách nhiệt, nhưng xốp dễ vỡ thành những mảnh nhỏ và chiếm nhiều thể tích khi thu gom.',
+
+            mechanism:
+                'Một số cơ sở chuyên biệt có thể giảm thể tích và xử lý EPS để thu hồi polystyrene.',
+
+            reason:
+                'Khối lượng thấp so với thể tích khiến vận chuyển và thu hồi xốp gặp khó khăn. Hạn chế hộp xốp dùng một lần giúp giảm chất thải phân tán.',
+
+            sources: ['polymerScience', 'epaRecycle', 'bank']
+        },
+
+        basin: {
+            composition:
+                'Thau nhựa và chai dầu gội có thể chứa HDPE, PP hoặc polymer khác, tùy thiết kế và nhà sản xuất.',
+
+            property:
+                'HDPE và PP thường có khả năng chống ẩm và độ bền phù hợp với nhiều sản phẩm gia dụng.',
+
+            mechanism:
+                'Nhựa cứng phù hợp có thể được phân loại theo polymer, làm sạch, nghiền và tái tạo nguyên liệu.',
+
+            reason:
+                'Kéo dài tuổi thọ vật dụng còn sử dụng an toàn giúp giảm nhu cầu sản xuất mới. Bao bì chứa hóa chất không rõ thành phần cần được xử lý riêng.',
+
+            sources: ['polymerScience', 'epaRecycle']
+        },
+
+        // 2. GIAY VA CARTON
+
+        newspaper: {
+            composition:
+                'Giấy báo chứa chủ yếu sợi cellulose, cùng lignin, chất độn và mực in tùy loại giấy.',
+
+            property:
+                'Cellulose là polysaccharide có các đơn vị glucose liên kết thành chuỗi. Sợi giấy hút nước và có thể suy giảm độ bền khi ẩm.',
+
+            mechanism:
+                'Giấy được đánh tơi trong nước để thu hồi sợi. Tùy quy trình, mực in và tạp chất có thể được loại bỏ trước khi tạo giấy mới.',
+
+            reason:
+                'Giữ giấy sạch và khô giúp hạn chế nhiễm bẩn. Tái sử dụng giấy trước khi tái chế giúp khai thác vật liệu hiệu quả hơn.',
+
+            sources: ['paperScience', 'epaRecycle']
+        },
+
+        carton: {
+            composition:
+                'Carton thường được tạo từ các lớp giấy cellulose. Carton sóng có lớp giấy uốn lượn nằm giữa các lớp giấy phẳng.',
+
+            property:
+                'Cấu trúc sóng giúp tăng khả năng chịu lực với khối lượng tương đối nhỏ. Độ ẩm làm giảm độ cứng và độ bền của carton.',
+
+            mechanism:
+                'Carton phù hợp được đánh tơi để thu hồi sợi, loại tạp chất rồi sử dụng trong quá trình sản xuất giấy hoặc carton mới.',
+
+            reason:
+                'Gấp phẳng carton giúp giảm thể tích vận chuyển. Giữ khô và tránh dầu mỡ giúp bảo vệ chất lượng sợi thu hồi.',
+
+            sources: ['paperScience', 'epaRecycle']
+        },
+
+        milk: {
+            composition:
+                'Hộp sữa giấy nhiều lớp thường gồm lớp giấy tạo độ cứng, lớp polymer chống ẩm và có thể có lớp nhôm giúp cản ánh sáng, khí.',
+
+            property:
+                'Các lớp vật liệu phối hợp để bảo vệ thực phẩm, nhưng cấu trúc ghép nhiều lớp khiến việc thu hồi khó hơn giấy thông thường.',
+
+            mechanism:
+                'Một số dây chuyền chuyên biệt có thể tách sợi giấy khỏi các thành phần polymer và nhôm để tiếp tục xử lý.',
+
+            reason:
+                'Không nên mặc định hộp sữa có thể tái chế giống giấy báo. Cần chuyển giao đúng nơi tiếp nhận bao bì nhiều lớp.',
+
+            sources: ['paperScience', 'epaRecycle']
+        },
+
+        // 3. CHAT THAI THUC PHAM
+
+        apple: {
+            composition:
+                'Lõi táo chứa nước, cellulose, pectin, đường và nhiều hợp chất hữu cơ khác.',
+
+            property:
+                'Các hợp chất hữu cơ có thể trở thành nguồn dinh dưỡng cho vi sinh vật. Độ ẩm cao tạo điều kiện cho hoạt động phân giải.',
+
+            mechanism:
+                'Trong compost hiếu khí, vi sinh vật sử dụng chất hữu cơ, oxy và nước để chuyển hóa nguyên liệu thành chất hữu cơ ổn định hơn.',
+
+            reason:
+                'Tách lõi táo khỏi bao bì và phối hợp với vật liệu nâu giúp tạo điều kiện thuận lợi cho quá trình ủ compost có quản lý.',
+
+            sources: ['compost', 'compostScience']
+        },
+
+        peel: {
+            composition:
+                'Vỏ rau củ và trái cây chứa cellulose, hemicellulose, pectin, nước và các chất hữu cơ khác.',
+
+            property:
+                'Khả năng phân hủy thay đổi theo cấu trúc mô thực vật, độ ẩm, kích thước và thành phần nguyên liệu.',
+
+            mechanism:
+                'Vi sinh vật và enzyme phân giải các hợp chất hữu cơ. Trong điều kiện ủ có oxy và độ ẩm thích hợp, nguyên liệu dần chuyển thành compost.',
+
+            reason:
+                'Phân loại vỏ rau củ ngay từ nguồn giúp tránh nhiễm nhựa và tạo nguyên liệu thích hợp cho mô hình ủ hữu cơ.',
+
+            sources: ['compost', 'compostScience']
+        },
+
+        food: {
+            composition:
+                'Thức ăn thừa có thể chứa carbohydrate, protein, lipid, nước, muối và nhiều thành phần khác.',
+
+            property:
+                'Thành phần dinh dưỡng và độ ẩm tạo điều kiện cho vi sinh vật phát triển. Khi quản lý không phù hợp, chất thải có thể gây mùi và thu hút sinh vật gây hại.',
+
+            mechanism:
+                'Phân hủy hiếu khí cần oxy. Trong môi trường thiếu oxy, một số quá trình phân giải hữu cơ có thể tạo methane.',
+
+            reason:
+                'Ưu tiên giảm thức ăn dư thừa. Chỉ đưa nguyên liệu phù hợp vào mô hình compost của trường; thịt, cá, sữa và dầu mỡ cần phương án xử lý thích hợp khác.',
+
+            sources: ['compost', 'compostScience', 'who']
+        },
+
+        leaf: {
+            composition:
+                'Lá khô chứa cellulose, hemicellulose, lignin và các hợp chất hữu cơ thực vật.',
+
+            property:
+                'Lá khô tương đối giàu carbon và ít ẩm. Lignin có cấu trúc phức tạp, khó phân giải hơn nhiều loại carbohydrate.',
+
+            mechanism:
+                'Trong đống ủ, lá khô bổ sung carbon và có thể tạo khoảng trống giúp không khí lưu thông giữa các nguyên liệu.',
+
+            reason:
+                'Phối hợp lá khô với rác rau củ phù hợp giúp cân bằng nguyên liệu nâu và xanh, hạn chế tình trạng đống ủ quá ẩm.',
+
+            sources: ['compost', 'compostScience']
+        },
+
+        // 4. KIM LOAI VA THUY TINH
+
+        can: {
+            composition:
+                'Lon đồ uống thường được làm từ hợp kim nhôm hoặc thép, có thể có lớp phủ bảo vệ bên trong.',
+
+            property:
+                'Kim loại có độ bền cơ học và khả năng dẫn nhiệt, dẫn điện. Tính chất cụ thể phụ thuộc loại kim loại và hợp kim.',
+
+            mechanism:
+                'Cơ sở tái chế phân loại kim loại, loại tạp chất và xử lý công nghiệp để thu hồi vật liệu cho quá trình sản xuất tiếp theo.',
+
+            reason:
+                'Thu hồi kim loại giúp giảm nhu cầu khai thác nguyên liệu mới. Phân loại nhôm và thép phù hợp giúp nâng cao chất lượng vật liệu thu hồi.',
+
+            sources: ['epaRecycle']
+        },
+
+        glass: {
+            composition:
+                'Chai lọ thủy tinh thông dụng thường là thủy tinh soda–lime, chứa chủ yếu silica (SiO₂), cùng các oxide như Na₂O và CaO. Mạng liên kết Si–O có cấu trúc vô định hình.',
+
+            property:
+                'Thủy tinh cứng, giòn, ít thấm nước và tương đối ổn định hóa học. Vật liệu không bị phân hủy sinh học giống chất hữu cơ.',
+
+            mechanism:
+                'Thủy tinh bao bì phù hợp được phân loại, loại tạp chất, nghiền thành cullet và xử lý nhiệt trong nhà máy để tạo sản phẩm mới.',
+
+            reason:
+                'Sử dụng thủy tinh thu hồi giúp giảm nhu cầu nguyên liệu mới. Không trộn tùy tiện với gốm sứ hoặc thủy tinh chịu nhiệt vì chúng có đặc tính xử lý khác nhau. Học sinh không tự thao tác với mảnh vỡ.',
+
+            sources: ['glassScience', 'epaRecycle']
+        },
+
+        // 5. RAC NGUY HAI VA KHO TAI CHE
+
+        battery: {
+            composition:
+                'Pin gồm điện cực, chất điện phân, lớp ngăn cách và vỏ bảo vệ. Thành phần hóa học thay đổi tùy loại pin, chẳng hạn pin kiềm, lithium-ion hoặc ắc quy chì.',
+
+            property:
+                'Pin chuyển đổi năng lượng hóa học thành điện năng thông qua phản ứng oxy hóa – khử. Pin đã sử dụng vẫn có thể còn năng lượng và chứa các thành phần gây nguy hiểm.',
+
+            mechanism:
+                'Cơ sở chuyên biệt sử dụng quy trình phù hợp với từng loại pin để thu hồi vật liệu và kiểm soát chất nguy hại.',
+
+            reason:
+                'Thu gom riêng giúp hạn chế nguy cơ chập điện, cháy và rò rỉ hóa chất. Học sinh chỉ quan sát, nhận diện và báo người phụ trách, không tự tháo pin.',
+
+            sources: ['batteryScience', 'guide', 'who']
+        },
+
+        electronics: {
+            composition:
+                'Thiết bị điện tử có thể chứa polymer, kim loại, bảng mạch và pin. Một số loại bóng đèn huỳnh quang có chứa thủy ngân.',
+
+            property:
+                'Đây là nhóm sản phẩm nhiều vật liệu, trong đó có thể tồn tại cả thành phần có giá trị thu hồi và thành phần nguy hại.',
+
+            mechanism:
+                'Đơn vị chuyên biệt phân tách và xử lý các thành phần theo cấu tạo sản phẩm và mức độ nguy hiểm.',
+
+            reason:
+                'Thu gom riêng giúp hạn chế phát tán chất nguy hại, đồng thời tạo cơ hội thu hồi vật liệu. Không tự tháo, đập hoặc đốt thiết bị.',
+
+            sources: ['guide', 'who', 'batteryScience']
+        },
+
+        chemical: {
+            composition:
+                'Bao bì có thể chứa dư lượng hóa chất. Thành phần chính xác chỉ có thể xác định khi có nhãn và thông tin an toàn phù hợp.',
+
+            property:
+                'Tùy thành phần, hóa chất có thể gây kích ứng, ăn mòn, độc hại hoặc phản ứng với chất khác.',
+
+            mechanism:
+                'Việc xử lý phải dựa trên nhận diện hóa chất và quy trình chuyên môn của đơn vị có trách nhiệm.',
+
+            reason:
+                'Không thể lựa chọn phương án tái chế an toàn khi chưa xác định dư lượng hóa chất. Học sinh không mở, rửa hoặc pha trộn bao bì nghi nguy hại.',
+
+            sources: ['guide', 'who']
+        },
+
+        mixed: {
+            composition:
+                'Túi rác hỗn hợp có thể chứa nhiều loại vật liệu hữu cơ, nhựa, giấy, kim loại hoặc chất nguy hại chưa được xác định.',
+
+            property:
+                'Các vật liệu có đặc tính khác nhau. Việc trộn lẫn làm tăng khả năng nhiễm bẩn và giảm hiệu quả thu hồi.',
+
+            mechanism:
+                'Hệ thống quản lý chất thải cần nhận diện và phân tách các dòng vật liệu bằng quy trình phù hợp.',
+
+            reason:
+                'Phân loại tại nguồn hiệu quả hơn việc để các chất thải nhiễm bẩn lẫn nhau. Không yêu cầu học sinh tự mở túi rác không rõ nguồn gốc.',
+
+            sources: ['law', 'guide', 'who']
+        },
+
+        unknown: {
+            composition:
+                'Chưa có đủ dữ liệu để xác định thành phần hoặc cấu trúc vật liệu.',
+
+            property:
+                'Không thể suy luận chính xác tính chất vật lý và hóa học chỉ từ hình ảnh chưa được xác nhận.',
+
+            mechanism:
+                'Cần bổ sung thông tin về nhãn, nguồn gốc và tình trạng vật dụng trước khi đề xuất quy trình xử lý.',
+
+            reason:
+                'Không đưa ra kết luận khoa học khi thiếu bằng chứng. Ưu tiên an toàn và hỏi người phụ trách.',
+
+            sources: ['guide', 'who']
+        }
+    };
+
+
+    function scienceAdviceHTML(x) {
+
+        const s = itemScience[x.id] || itemScience.unknown;
+
+        const cards = [
+            ['1. Thành phần và cấu trúc', s.composition],
+            ['2. Tính chất vật liệu', s.property],
+            ['3. Cơ chế xử lý / tái chế', s.mechanism],
+            ['4. Vì sao chọn giải pháp này?', s.reason]
+        ];
+
+        return `
+            <div style="
+                background: #f4f8f3;
+                color: #183f31;
+                border: 1px solid #d6e5da;
+                border-radius: 14px;
+                padding: 18px;
+                margin: 18px 0;
+            ">
+
+                <p class="eyebrow">
+                    SCIENCE BEHIND THE SOLUTION
+                </p>
+
+                <h2>Cơ sở khoa học của giải pháp</h2>
+
+                <p class="hint">
+                    Vận dụng kiến thức về cấu tạo,
+                    tính chất và cơ chế biến đổi vật liệu
+                    để lựa chọn giải pháp phù hợp.
+                </p>
+
+                <div class="form-grid">
+
+                    ${cards.map(([title, content]) => `
+                        <div class="library-item">
+                            <h3>${esc(title)}</h3>
+                            <p>${esc(content)}</p>
+                        </div>
+                    `).join('')}
+
+                </div>
+
+                <p class="hint">
+                    Kiến thức mang tính giáo dục.
+                    Thành phần thực tế cần được xác nhận
+                    qua nhãn và thông tin sản phẩm.
+                    Các quy trình công nghiệp không phải
+                    hướng dẫn học sinh tự thực hiện.
+                </p>
+
+                <h3>Nguồn khoa học tham khảo</h3>
+
+                ${E.sources(s.sources)}
+
+            </div>
+        `;
+    }
+
+    // =========================================================
     // 2. HO SO GIAI PHAP
     // =========================================================
 
