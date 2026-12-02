@@ -562,7 +562,7 @@ const groups = {
     other: {
 
         id: 'group_other',
-        name: 'Rác thải nguy hại & Rác khó tái chế khác',
+        name: 'Rác thải nguy hại và Rác khó tái chế khác',
         kind: 'mixed',
         material: 'unknown',
 
