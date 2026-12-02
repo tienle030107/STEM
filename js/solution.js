@@ -658,8 +658,137 @@
     // 5. THU THACH THIET KE STEM
     // =========================================================
 
+    const designChallenges = [
+
+        {
+            id: 'plastic-canteen',
+
+            title:
+                'Giảm rác nhựa dùng một lần tại căn tin',
+
+            prompt:
+                'Căn tin trường phát sinh nhiều ly và ống hút nhựa dùng một lần mỗi ngày. Hãy thiết kế một phương án giúp giảm lượng rác này nhưng vẫn đảm bảo vệ sinh, thuận tiện và khả thi trong trường học.',
+
+            source:
+                'bank'
+        },
+
+        {
+            id: 'food-waste',
+
+            title:
+                'Giảm lãng phí thực phẩm tại căn tin',
+
+            prompt:
+                'Sau giờ ăn trưa, căn tin trường thường còn nhiều cơm, rau và thức ăn thừa. Hãy thiết kế một giải pháp giúp giảm lượng thực phẩm bị bỏ đi và tổ chức thu gom phần hữu cơ còn lại phù hợp.',
+
+            source:
+                'compost'
+        },
+
+        {
+            id: 'paper-classroom',
+
+            title:
+                'Giảm lãng phí giấy trong lớp học',
+
+            prompt:
+                'Lớp học sử dụng nhiều giấy in một mặt, giấy nháp và tài liệu chỉ dùng một lần. Hãy thiết kế một phương án giúp giảm lượng giấy tiêu thụ và tăng khả năng tái sử dụng hoặc thu hồi giấy sạch.',
+
+            source:
+                'epaRecycle'
+        },
+
+        {
+            id: 'metal-glass-event',
+
+            title:
+                'Thu gom lon và chai sau sự kiện trường',
+
+            prompt:
+                'Sau một hoạt động ngoại khóa, sân trường xuất hiện nhiều lon nước và chai thủy tinh. Hãy thiết kế một hệ thống thu gom giúp phân loại đúng, thuận tiện cho học sinh và hạn chế nguy cơ từ vật sắc hoặc chai vỡ.',
+
+            source:
+                'epaRecycle'
+        },
+
+        {
+            id: 'hazard-school',
+
+            title:
+                'Thu gom pin và rác điện tử nhỏ an toàn',
+
+            prompt:
+                'Trong trường có pin cũ, bóng đèn và một số thiết bị điện tử nhỏ nhưng chưa có điểm thu gom riêng. Hãy thiết kế một giải pháp thu gom an toàn, tránh để các vật này bị bỏ chung với rác sinh hoạt.',
+
+            source:
+                'guide'
+        }
+    ];
+
+    let designChallengeIndex = 0;
+
+    function renderDesignChallenge(resetForm = false) {
+
+        const challenge =
+            designChallenges[
+                designChallengeIndex
+            ];
+
+        $('design-challenge-title').textContent =
+            challenge.title;
+
+        $('design-challenge-text').textContent =
+            challenge.prompt;
+
+        $('design-challenge-count').textContent =
+            `Thử thách ${designChallengeIndex + 1} / ${designChallenges.length}`;
+
+        if (resetForm) {
+
+            $('design-plan').value = '';
+
+            $('design-test').value = '';
+
+            [
+                'design-reduce',
+                'design-safe',
+                'design-feasible',
+                'design-measure'
+            ].forEach(
+                id => {
+                    $(id).checked = false;
+                }
+            );
+
+            $('design-result').className =
+                'notice';
+
+            $('design-result').textContent =
+                'Viết phương án, xác định tiêu chí kiểm thử và đánh giá theo bốn tiêu chí trên.';
+        }
+    }
+
+    $('design-change').onclick =
+        () => {
+
+            designChallengeIndex =
+                (
+                    designChallengeIndex + 1
+                )
+                %
+                designChallenges.length;
+
+            renderDesignChallenge(true);
+        };
+
     $('design-save').onclick =
         () => {
+
+            const challenge =
+                designChallenges[
+                    designChallengeIndex
+                ];
 
             const plan =
                 $('design-plan')
@@ -705,8 +834,7 @@
                 checks
                     .filter(
                         ([id]) =>
-                            $(id)
-                            && $(id).checked
+                            $(id).checked
                     )
                     .map(
                         ([, label]) =>
@@ -717,51 +845,74 @@
                 checks
                     .filter(
                         ([id]) =>
-                            !$(id)
-                            || !$(id).checked
+                            !$(id).checked
                     )
                     .map(
                         ([, label]) =>
                             label
                     );
 
-            if ($('design-result')) {
+            $('design-result').className =
+                'notice ' +
+                (
+                    missing.length
+                        ? 'warn'
+                        : ''
+                );
 
-                $('design-result').className =
-                    'notice ' +
-                    (
-                        missing.length
-                            ? 'warn'
-                            : ''
-                    );
+            if (missing.length) {
 
                 $('design-result').innerHTML =
-                    missing.length
-                        ? `
-                            Phương án đã xét
-                            ${selected.length}/4 tiêu chí.
-                            Hãy cân nhắc thêm:
-                            <strong>
-                                ${esc(missing.join(', '))}
-                            </strong>.
-                        `
-                        : `
-                            Phương án đã xem xét đủ bốn tiêu chí:
-                            giảm phát sinh, an toàn,
-                            khả thi và đo lường.
-                        `;
+                    `
+                        Phương án đã xét
+                        <strong>${selected.length}/4</strong>
+                        tiêu chí.
+                        Hãy cân nhắc thêm:
+                        <strong>${esc(missing.join(', '))}</strong>.
+                    `;
+
+            } else {
+
+                $('design-result').innerHTML =
+                    `
+                        Phương án đã xem xét đủ
+                        <strong>4/4 tiêu chí</strong>:
+                        giảm phát sinh,
+                        vệ sinh và an toàn,
+                        tính khả thi
+                        và khả năng đo lường.
+                    `;
             }
 
             E.record(
                 'design',
-                'Giảm ly dùng một lần',
+
+                'Thiết kế giải pháp – ' +
+                    challenge.title,
+
                 {
+                    challengeId:
+                        challenge.id,
+
+                    challenge:
+                        challenge.title,
+
+                    situation:
+                        challenge.prompt,
+
                     plan,
+
                     test,
-                    criteria: selected,
+
+                    criteria:
+                        selected,
+
                     missing
                 },
-                ['bank']
+
+                [
+                    challenge.source
+                ]
             );
 
             E.toast(
@@ -772,6 +923,8 @@
     // =========================================================
     // KHOI TAO
     // =========================================================
+
+    renderDesignChallenge();
 
     compost();
 
