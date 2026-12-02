@@ -746,36 +746,92 @@ function render({
     const unknown =
         x.id === 'unknown' || !group;
 
+
     const match =
         last && last.id === x.id && !unknown;
 
+    const candidate =
+        last?.accepted === false
+
+            ? last.candidates?.find(
+                c => c.id === x.id
+            )
+
+            : null;
+
 
     /* =========================================
-       1. DIEM DU DOAN AI
+       1. TRANG THAI DU DOAN AI
     ========================================= */
 
     const score = last
+
         ? E.fmt(last.score * 100, 1) + '%'
+
         : '—';
+
 
     let status;
 
-    if (match) {
 
-        status = 'Điểm dự đoán AI: ' + score;
+    if (candidate) {
+
+        status =
+
+            'Nhóm chất thải tiềm năng: ' +
+
+            E.fmt(candidate.score * 100, 1) +
+
+            '% – ' +
+
+            (
+                confirmed
+
+                    ? 'Đã được người dùng xác nhận.'
+
+                    : 'Chưa đủ căn cứ để kết luận.'
+            );
+
+
+    } else if (match) {
+
+        status =
+
+            'Điểm dự đoán AI: ' +
+
+            score +
+
+            ' – ' +
+
+            (
+                confirmed
+
+                    ? 'Đã được người dùng xác nhận.'
+
+                    : 'Cần kiểm tra và xác nhận.'
+            );
+
 
     } else if (last) {
 
-        status = 'AI dự đoán: '
-            + last.label
-            + ' (' + score + ')'
-            + ' – chưa đủ căn cứ hoặc đang xem nhóm khác.';
+        status =
+
+            'AI dự đoán: ' +
+
+            last.label +
+
+            ' (' + score + '). ' +
+
+            'Đang xem một lựa chọn khác.';
+
 
     } else {
 
-        status = 'Chưa có kết quả dự đoán AI.';
+        status =
 
+            'Đang khám phá theo lựa chọn thủ công.';
     }
+
 
 
     /* =========================================
