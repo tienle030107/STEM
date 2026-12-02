@@ -517,7 +517,38 @@
 
     function scienceAdviceHTML(x) {
 
-        const s = itemScience[x.id] || itemScience.unknown;
+    const s = x.id.startsWith('group_')
+
+    ? {
+
+        composition: [
+            x.composition,
+            x.structure
+        ].filter(Boolean).join(' '),
+
+        property: [
+            x.physical,
+            x.chemical
+        ].filter(Boolean).join(' '),
+
+        mechanism:
+            x.recovery ||
+            x.mechanism ||
+            'Cần xác định vật liệu cụ thể.',
+
+        reason: [
+            x.action,
+            x.check
+        ].filter(Boolean).join(' '),
+
+        sources: x.sources || []
+
+    }
+
+    : (
+        itemScience[x.id] ||
+        itemScience.unknown
+    );
 
         const cards = [
             ['1. Thành phần và cấu trúc', s.composition],
@@ -664,13 +695,28 @@ ${scienceAdviceHTML(x)}
 
             <p class="hint">
                 ${
-                    context
-                        ? (
-                            context.ai
-                                ? 'Kết quả bắt nguồn từ nhận diện AI và đã được người dùng xác nhận.'
-                                : 'Vật dụng đã được người dùng xác nhận thủ công.'
-                        )
-                        : 'Đang ở chế độ khám phá thủ công. Điều kiện thu gom thực tế cần kiểm tra tại địa phương.'
+                   context
+    ? (
+        context.confirmed
+
+            ? (
+                context.ai
+
+                    ? 'Kết quả bắt nguồn từ nhận diện AI và đã được người dùng xác nhận.'
+
+                    : 'Vật dụng đã được người dùng xác nhận thủ công.'
+            )
+
+            : (
+                context.ai
+
+                    ? 'Đang khám phá theo dự đoán AI. Kết quả chưa được người dùng xác nhận.'
+
+                    : 'Đang khám phá theo lựa chọn từ EcoScan, chưa được xác nhận.'
+            )
+    )
+
+    : 'Đang khám phá vật dụng minh họa hoặc lựa chọn thủ công. Điều kiện thu gom thực tế cần kiểm tra tại địa phương.'
                 }
             </p>
 
