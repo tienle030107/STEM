@@ -530,112 +530,318 @@
 <h1>Giải pháp xanh</h1>
 <p>Lựa chọn giải pháp dựa trên loại rác đã xác nhận và thực hành thiết kế xanh.</p>
 </div><article class="panel contextual-card" id="solution-advice"><p class="eyebrow">GỢI Ý THEO KẾT QUẢ NHẬN DIỆN</p><h2>Trợ lý giải pháp xanh</h2><p class="hint">Sử dụng vật dụng đã xác nhận từ EcoScan hoặc chọn thủ công. Khuyến nghị từ cơ sở dữ liệu khoa học và quy tắc an toàn; không phải chatbot AI tạo sinh.</p><label>Vật dụng <select id="solution-item"></select></label><div class="result" id="solution-context"></div><p class="hint">Không tự xử lý vật nguy hại; thực hiện theo hướng dẫn của người phụ trách và đơn vị thu gom.</p></article>
-<div class="two-col">
-<article class="panel">
-<h2>
-        Compost Lab
-       </h2>
-<div class="visual" id="compost-art">
-</div>
-<label>
-        Tỷ lệ nâu : xanh theo thể tích
-        <output id="compost-ratio-label">
-</output>
-<input id="compost-ratio" max="5" min="1" type="range" value="2"/>
-</label>
-<label>
-        Độ ẩm
-        <select id="compost-moisture">
-<option value="balanced">
-          Vừa phải
-         </option>
-<option value="dry">
-          Quá khô
-         </option>
-<option value="wet">
-          Quá ướt
-         </option>
-</select>
-</label>
-<label class="check">
-<input checked="" id="compost-air" type="checkbox"/>
-        Thông khí và đảo trộn
-       </label>
-<label class="check">
-<input checked="" id="compost-safe" type="checkbox"/>
-        Chỉ dùng nguyên liệu phù hợp, có người phụ trách
-       </label>
-<div class="notice" id="compost-result">
-</div>
-<button class="btn primary" id="compost-save">
-        Lưu thiết kế
-       </button>
-<p class="hint">
-        Tham khảo EPA Composting at Home. Không ủ thịt, cá, sữa, dầu mỡ trong đống ủ sân vườn thông thường.
-       </p>
+
+<!-- HOAT DONG 1: COMPOST LAB -->
+
+<article class="panel" id="compost-lab">
+
+    <p class="eyebrow">01 / COMPOST LAB</p>
+
+    <h2>Phòng thí nghiệm ủ phân hữu cơ</h2>
+
+    <p>
+        Thiết lập điều kiện thích hợp để vi sinh vật
+        phân giải chất thải hữu cơ thành phân compost.
+    </p>
+
+    <div class="two-col">
+
+        <div>
+
+            <h3>Mô hình thùng ủ</h3>
+
+            <div class="visual" id="compost-art"></div>
+
+            <div class="form-grid">
+
+                <div class="library-item">
+                    <h3>🟤 Vật liệu nâu</h3>
+                    <p>Lá khô, giấy và carton phù hợp.</p>
+                    <p>Cung cấp nguồn carbon.</p>
+                </div>
+
+                <div class="library-item">
+                    <h3>🟢 Vật liệu xanh</h3>
+                    <p>Vỏ trái cây, rau củ, cỏ tươi.</p>
+                    <p>Cung cấp nguồn nitrogen.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <h3>Bước 1. Thiết lập điều kiện</h3>
+
+            <label>
+                Tỷ lệ vật liệu nâu : xanh
+
+                <output id="compost-ratio-label"></output>
+
+                <select id="compost-ratio">
+                    <option value="1">1:1 – Ít vật liệu nâu</option>
+                    <option value="2" selected>2:1 – Mức tham khảo</option>
+                    <option value="3">3:1 – Mức tham khảo</option>
+                    <option value="5">5:1 – Nhiều vật liệu nâu</option>
+                </select>
+
+            </label>
+
+            <p class="hint">
+                Đây là tỷ lệ thể tích nguyên liệu,
+                không phải tỷ lệ hóa học carbon : nitrogen.
+            </p>
+
+            <label>
+                Độ ẩm
+
+                <select id="compost-moisture">
+                    <option value="dry">Quá khô</option>
+                    <option value="balanced" selected>Vừa phải</option>
+                    <option value="wet">Quá ướt</option>
+                </select>
+
+            </label>
+
+            <label class="check">
+                <input id="compost-air" type="checkbox" checked/>
+                Có thông khí và đảo trộn phù hợp
+            </label>
+
+            <label class="check">
+                <input id="compost-safe" type="checkbox" checked/>
+                Nguyên liệu an toàn và có người phụ trách
+            </label>
+
+            <h3>Bước 2. Dự đoán kết quả</h3>
+
+            <label>
+                Giả thuyết của em
+
+                <textarea
+                    id="compost-hypothesis"
+                    rows="3"
+                    placeholder="Em dự đoán điều gì sẽ xảy ra với hỗn hợp?"
+                ></textarea>
+
+            </label>
+
+            <button
+                class="btn primary"
+                id="compost-run"
+                type="button"
+            >
+                Chạy mô phỏng
+            </button>
+
+        </div>
+
+    </div>
+
+    <h3>Bước 3. Quan sát và giải thích kết quả</h3>
+
+    <div id="compost-result" class="notice" aria-live="polite">
+        Hãy thiết lập điều kiện và chạy mô phỏng.
+    </div>
+
+    <div id="compost-stages" class="form-grid"></div>
+
+    <button
+        class="btn primary"
+        id="compost-save"
+        type="button"
+        disabled
+    >
+        Lưu kết quả thực nghiệm
+    </button>
+
+    <p class="hint" id="compost-saved"></p>
+
+    <p class="hint">
+        Mô phỏng định tính, không dự báo thời gian ủ thực tế.
+        Không tự ủ thịt, cá, sữa hoặc dầu mỡ trong mô hình ủ sân vườn thông thường.
+    </p>
+
+    <a
+        class="source-link"
+        href="https://www.epa.gov/recycle/composting-home"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Tham khảo kiến thức khoa học từ US EPA ↗
+    </a>
+
 </article>
-<article class="panel">
-<h2>
-        Nhà máy tái chế ảo
-       </h2>
-<label>
-        Chọn dây chuyền
-        <select id="factory-type">
-<option value="plastic">
-          Nhựa
-         </option>
-<option value="paper">
-          Giấy
-         </option>
-<option value="metal">
-          Kim loại
-         </option>
-</select>
-</label>
-<p>
-        Chọn các công đoạn theo thứ tự phù hợp.
-       </p>
-<div class="factory-options" id="factory-options">
-</div>
-<div class="sequence" id="factory-order">
-</div>
-<div class="actions">
-<button class="btn primary" id="factory-check">
-         Kiểm tra
+
+
+<!-- HOAT DONG 2: RECYCLING FACTORY -->
+
+<article class="panel" id="recycling-factory">
+
+    <p class="eyebrow">02 / RECYCLING FACTORY</p>
+
+    <h2>Nhà máy tái chế ảo</h2>
+
+    <p>
+        Xây dựng dây chuyền tái chế và khám phá
+        sự biến đổi của vật liệu qua từng công đoạn.
+    </p>
+
+    <h3>Bước 1. Chọn vật liệu đầu vào</h3>
+
+    <select id="factory-type">
+        <option value="plastic">Nhựa</option>
+        <option value="paper">Giấy và carton</option>
+        <option value="metal">Kim loại</option>
+        <option value="glass">Thủy tinh</option>
+    </select>
+
+    <div class="notice" id="factory-intro"></div>
+
+    <h3>Bước 2. Xây dựng dây chuyền</h3>
+
+    <p>
+        Nhấn vào từng công đoạn để đưa công đoạn đó
+        vào dây chuyền theo thứ tự em cho là phù hợp.
+    </p>
+
+    <p id="factory-progress" class="hint">
+        Đã chọn 0/6 công đoạn
+    </p>
+
+    <div
+        class="form-grid"
+        id="factory-options"
+    ></div>
+
+    <h3>Dây chuyền của em</h3>
+
+    <div id="factory-order" class="sequence"></div>
+
+    <div class="actions">
+
+        <button class="btn primary" id="factory-check">
+            Kiểm tra dây chuyền
         </button>
-<button class="btn" id="factory-reset">
-         Làm lại
+
+        <button class="btn" id="factory-undo">
+            Hoàn tác
         </button>
-</div>
-<p class="notice" id="factory-result" role="status">
-        Chưa hoàn thành.
-       </p>
-<p class="hint">
-        Quy trình công nghiệp giản lược; không phải hướng dẫn tự vận hành máy móc.
-       </p>
+
+        <button class="btn" id="factory-reset">
+            Làm lại
+        </button>
+
+    </div>
+
+    <h3>Bước 3. Quan sát kết quả</h3>
+
+    <div
+        class="notice"
+        id="factory-result"
+        aria-live="polite"
+    >
+        Hoàn thành dây chuyền để xem kết quả.
+    </div>
+
+    <div id="factory-explanation"></div>
+
+    <div id="factory-product"></div>
+
+    <p class="hint">
+        Quy trình công nghiệp được giản lược
+        nhằm phục vụ học tập STEM.
+        Không phải hướng dẫn vận hành thiết bị thực tế.
+    </p>
+
 </article>
-</div>
-<article class="panel">
-<h2>
-       Thử thách thiết kế giải pháp
-      </h2>
-<p>
-       Căn tin trường phát sinh nhiều ly dùng một lần. Hãy thiết kế phương án giảm rác, cân nhắc vệ sinh, chi phí và tính thuận tiện.
-      </p>
-<div class="form-grid">
-<label>
-        Phương án
-        <textarea id="design-plan" rows="3"></textarea>
-</label>
-<label>
-        Tiêu chí kiểm thử
-        <textarea id="design-test" placeholder="Ví dụ: số ly dùng một lần mỗi ngày" rows="3"></textarea>
-</label>
-</div>
-<button class="btn primary" id="design-save">
-       Lưu giải pháp
-      </button>
+
+
+<!-- HOAT DONG 3: STEM DESIGN CHALLENGE -->
+
+<article class="panel" id="design-challenge">
+
+    <p class="eyebrow">03 / STEM DESIGN CHALLENGE</p>
+
+    <h2>Thử thách thiết kế giải pháp</h2>
+
+    <h3 id="design-challenge-title"></h3>
+
+    <p id="design-challenge-text"></p>
+
+    <div class="actions">
+
+        <button class="btn" id="design-change" type="button">
+            Đổi thử thách ↻
+        </button>
+
+    </div>
+
+    <p class="hint" id="design-challenge-count">
+        Thử thách 1 / 5
+    </p>
+
+    <div class="form-grid">
+
+        <label>
+            Phương án
+
+            <textarea
+                id="design-plan"
+                rows="3"
+                placeholder="Mô tả giải pháp của nhóm em..."
+            ></textarea>
+        </label>
+
+        <label>
+            Tiêu chí kiểm thử
+
+            <textarea
+                id="design-test"
+                rows="3"
+                placeholder="Làm thế nào để đo hiệu quả giải pháp?"
+            ></textarea>
+        </label>
+
+    </div>
+
+    <h3>Tự đánh giá phương án</h3>
+
+    <div class="form-grid">
+
+        <label class="check">
+            <input id="design-reduce" type="checkbox"/>
+            Giảm lượng rác phát sinh
+        </label>
+
+        <label class="check">
+            <input id="design-safe" type="checkbox"/>
+            Đảm bảo vệ sinh và an toàn
+        </label>
+
+        <label class="check">
+            <input id="design-feasible" type="checkbox"/>
+            Khả thi trong trường học
+        </label>
+
+        <label class="check">
+            <input id="design-measure" type="checkbox"/>
+            Có chỉ số đánh giá hiệu quả
+        </label>
+
+    </div>
+
+    <div id="design-result" class="notice">
+        Hãy đề xuất phương án và tự đánh giá theo bốn tiêu chí.
+    </div>
+
+    <button class="btn primary" id="design-save">
+        Lưu giải pháp
+    </button>
+
 </article>
+
 <details class="panel extra-tools" id="extra-school" style="display:none">
 
 <div class="two-col">
