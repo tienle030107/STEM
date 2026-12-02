@@ -87,7 +87,7 @@
                 };
                 $('material-controls').append(b);
             });
-        $('material-detail').innerHTML = `<p class="eyebrow">HỒ SƠ VẬT LIỆU</p><h2>${esc(m.name)}</h2><div class="formula">${esc(m.unit)}</div><h3>Cấu trúc</h3><p>${esc(m.detail)}</p><h3>Tính chất & ứng dụng</h3><p>${esc(m.property)}</p><h3>Nguồn đọc thêm</h3>${E.sources(m.sources)}${m.ref ? `<p><a class="source-link" href="${esc(m.ref)}" target="_blank" rel="noopener noreferrer">Tài liệu khoa học bổ sung ↗</a></p>` : ""}<p class="hint">Kiến thức khái quát theo bảng tổng hợp khoa học của nhóm, không xác nhận vật liệu của ảnh.</p>`;
+        $('material-detail').innerHTML = `<p class="eyebrow">HỒ SƠ VẬT LIỆU</p><h2>${esc(m.name)}</h2><div class="formula">${esc(m.unit)}</div><h3>Cấu trúc</h3><p>${esc(m.detail)}</p><h3>Tính chất và ứng dụng</h3><p>${esc(m.property)}</p><h3>Nguồn đọc thêm</h3>${E.sources(m.sources)}${m.ref ? `<p><a class="source-link" href="${esc(m.ref)}" target="_blank" rel="noopener noreferrer">Tài liệu khoa học bổ sung ↗</a></p>` : ""}<p class="hint">Kiến thức khái quát theo bảng tổng hợp khoa học của nhóm, không xác nhận vật liệu của ảnh.</p>`;
     }
     E.options('material-select', Object.entries(M).map(([id,x]) => ({id,name:x.name})), 'pet');
     $('material-select').addEventListener('change', render);
