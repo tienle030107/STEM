@@ -539,9 +539,9 @@
 
         <div class="page-heading">
 
-            <p class="eyebrow">04 / ECOPLAY</p>
+            <p class="eyebrow">04 / CỦNG CỐ KIẾN THỨC</p>
 
-            <h1>Thử thách xanh</h1>
+           	<h1>EcoPlay – Thử thách xanh</h1>
 
             <p>
                 Vận dụng kiến thức khoa học
@@ -555,7 +555,7 @@
 
             <div class="ep-banner">
 
-                <p class="ep-kicker">ECO SORT MISSION</p>
+                <p class="ep-kicker">NHIỆM VỤ PHÂN LOẠI</p>
 
                 <h2>🌿 Biệt đội xanh</h2>
 
@@ -573,7 +573,7 @@
                     </div>
 
                     <div class="ep-stat">
-                        <small>Combo</small>
+                        <small>Chuỗi đúng liên tiếp</small>
                         <strong id="ep-combo">0×</strong>
                     </div>
 
@@ -636,7 +636,7 @@
 
                     <div class="library-item">
 
-                        <h3>🔥 Combo</h3>
+                        <h3>🔥 Chuỗi đúng liên tiếp</h3>
 
                         <p>
                             Mỗi 3 lượt đúng liên tiếp
@@ -1138,7 +1138,7 @@
 
             ${
                 bonus
-                    ? `<p><strong>🔥 Combo ${combo}×:
+                   ? `<p><strong>🔥 Chuỗi đúng ${combo} lượt:
                        +${bonus} điểm thưởng!</strong></p>`
                     : ''
             }
@@ -1324,7 +1324,7 @@
 
                 <div class="library-item">
 
-                    <h3>🔥 Combo cao nhất</h3>
+                    <h3>🔥 Chuỗi đúng dài nhất</h3>
 
                     <p>
                         <strong>${bestCombo}</strong>
