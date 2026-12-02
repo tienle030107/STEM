@@ -1552,3 +1552,104 @@ input[type="range"] {
     margin: 0 0 12px;
     padding: 12px 16px;
 }
+
+/* =====================================================
+   ECOIMPACT - FIX MAU CHU VA KHOANG CACH
+   ===================================================== */
+
+/* Mau chu noi dung khoa hoc */
+
+#decomp #impact-science-detail p {
+    color: #243e34 !important;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Khoang cach toan khu vuc phan tich */
+
+#decomp .impact-knowledge {
+    margin: 18px 0;
+}
+
+#decomp .impact-knowledge h2 {
+    margin: 18px 0 10px;
+}
+
+#decomp .impact-knowledge > .hint {
+    margin: 6px 0 14px;
+}
+
+/* Khoang cach giua cac the */
+
+#decomp .impact-grid {
+    gap: 14px;
+    margin: 14px 0;
+}
+
+/* Thu gon tung the tac dong */
+
+#decomp .impact-card {
+    padding: 18px;
+    min-height: 0;
+    height: auto;
+}
+
+#decomp .impact-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 10px;
+}
+
+#decomp .impact-card h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+#decomp .impact-card p {
+    color: #243e34 !important;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Co che tac dong */
+
+#decomp .impact-flow {
+    gap: 10px;
+    margin: 14px 0;
+}
+
+#decomp .impact-step {
+    padding: 14px;
+}
+
+#decomp .impact-step span {
+    margin-bottom: 6px;
+}
+
+/* Lien he thuc te va nguon khoa hoc */
+
+#decomp .impact-school,
+#decomp .impact-sources {
+    margin-top: 16px;
+    padding: 18px;
+}
+
+#decomp .impact-school p,
+#decomp .impact-sources p {
+    margin: 8px 0;
+    color: #243e34 !important;
+}
+
+/* Giao dien dien thoai */
+
+@media (max-width: 600px) {
+    #decomp .impact-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #decomp .impact-card {
+        padding: 15px;
+    }
+}
