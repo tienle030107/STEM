@@ -1,0 +1,882 @@
+
+/* =====================================================
+   ECO SORT AI - ECO FUTURE DESIGN SYSTEM
+   ===================================================== */
+
+:root {
+    --bg: #f0f6f2;
+    --paper: #ffffff;
+    --ink: #193b30;
+    --muted: #536c61;
+    --green: #176b50;
+    --dark: #103f35;
+    --lime: #c6f59c;
+    --line: #d6e5da;
+    --soft: #e8f3e9;
+    --radius: 22px;
+
+    --shadow: 0 8px 28px rgba(22, 68, 46, .07);
+    --shadow-hover: 0 14px 34px rgba(22, 68, 46, .13);
+}
+
+
+/* 01. FONT CHU VA CO CHU */
+
+body {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+
+    background:
+        radial-gradient(
+            ellipse at 95% 5%,
+            #d8f1df 0%,
+            transparent 38%
+        ),
+        #f0f6f2;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: -.025em;
+}
+
+h2 {
+    font-size: clamp(23px, 2.2vw, 29px);
+}
+
+h3 {
+    font-size: clamp(18px, 1.6vw, 21px);
+}
+
+h4 {
+    font-size: 18px;
+}
+
+label {
+    font-size: 16px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: .13em;
+}
+
+.hint,
+.source-link,
+.library-item p,
+.notice,
+.result {
+    font-size: 15px;
+}
+
+.source-link {
+    overflow-wrap: anywhere;
+}
+
+table,
+.bar-row,
+.range-labels,
+.sequence span {
+    font-size: 14px;
+}
+
+
+/* 02. HEADER */
+
+.topbar {
+    background: rgba(255,255,255,.93);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 3px 18px rgba(20,65,45,.06);
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand small {
+    font-size: 10px;
+}
+
+.logo {
+    background: linear-gradient(
+        145deg,
+        #176b50,
+        #39a875
+    );
+
+    box-shadow: 0 5px 14px rgba(23,107,80,.22);
+}
+
+.top-actions {
+    font-size: 14px;
+}
+
+.status {
+    font-size: 13px;
+    padding: 7px 12px;
+}
+
+
+/* 03. SIDEBAR */
+
+.layout {
+    grid-template-columns: 280px minmax(0,1fr);
+}
+
+.sidebar {
+    background: rgba(247,251,247,.86);
+    padding: 24px 14px;
+}
+
+.sidebar nav {
+    gap: 9px;
+}
+
+.sidebar nav a {
+    --nav-color: #176b50;
+    --nav-bg: #e1f2e3;
+
+    padding: 13px 11px;
+    border-radius: 14px;
+    gap: 11px;
+
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.sidebar nav a[href="#scan"] {
+    --nav-color: #1679ad;
+    --nav-bg: #e2f3fc;
+}
+
+.sidebar nav a[href="#decomp"] {
+    --nav-color: #a65e18;
+    --nav-bg: #fff0d5;
+}
+
+.sidebar nav a[href="#solutions"] {
+    --nav-color: #237a50;
+    --nav-bg: #e0f5df;
+}
+
+.sidebar nav a[href="#game"] {
+    --nav-color: #7650b3;
+    --nav-bg: #eee5fc;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: var(--nav-color);
+    background: var(--nav-bg);
+}
+
+.sidebar nav a.active {
+    box-shadow: inset 4px 0 var(--nav-color);
+}
+
+.sidebar nav a:hover {
+    transform: translateX(3px);
+}
+
+.sidebar nav a .nav-number {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+
+    background: var(--nav-bg);
+    color: var(--nav-color);
+
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.nav-copy {
+    min-width: 0;
+}
+
+.nav-copy strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.nav-copy small {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.side-note {
+    font-size: 14px;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        #e0f1e1,
+        #edf7e8
+    );
+}
+
+
+/* 04. TRANG CHU */
+
+.hero {
+    isolation: isolate;
+
+    padding: clamp(25px, 4vw, 52px);
+
+    border-radius: 30px;
+
+    background:
+        radial-gradient(
+            circle at 88% 20%,
+            rgba(145,231,160,.23),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #103f35,
+            #176b50 70%,
+            #298665
+        );
+
+    box-shadow: 0 16px 40px rgba(19,79,54,.20);
+}
+
+.hero::before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background-image:
+        radial-gradient(
+            rgba(255,255,255,.14) 1px,
+            transparent 1px
+        );
+
+    background-size: 24px 24px;
+
+    mask-image: linear-gradient(
+        to left,
+        black,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 3.8vw, 58px);
+    font-weight: 800;
+    line-height: 1.22;
+}
+
+.hero p:not(.eyebrow) {
+    font-size: 17px;
+    color: #e3f3e8;
+}
+
+.hero .light {
+    color: #c6f59c;
+}
+
+.hero-art {
+    filter: drop-shadow(
+        0 12px 24px rgba(0,0,0,.12)
+    );
+
+    animation: ecoFloat 5s ease-in-out 2;
+}
+
+@keyframes ecoFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* 05. MAU RIENG CUA TUNG MODULE */
+
+#scan {
+    --module-accent: #1679ad;
+    --module-soft: #e2f3fc;
+}
+
+#decomp {
+    --module-accent: #a65e18;
+    --module-soft: #fff0d5;
+}
+
+#solutions {
+    --module-accent: #237a50;
+    --module-soft: #e0f5df;
+}
+
+#game {
+    --module-accent: #7650b3;
+    --module-soft: #eee5fc;
+}
+
+.page-heading {
+    background: linear-gradient(
+        110deg,
+        var(--module-soft, #e5f2e5),
+        rgba(255,255,255,.90)
+    );
+
+    padding: clamp(22px, 3vw, 35px);
+
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--module-accent, var(--green));
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: clamp(27px, 3.3vw, 43px);
+    color: var(--module-accent, var(--dark));
+    overflow-wrap: anywhere;
+}
+
+.page-heading .eyebrow {
+    color: var(--module-accent, var(--green));
+}
+
+
+/* 06. THE TRUY CAP NHANH MODULE */
+
+.eco-module-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+    margin: 18px 0 32px;
+}
+
+.eco-module-card {
+    --card-color: #176b50;
+    --card-bg: #e1f2e3;
+
+    display: block;
+    min-width: 0;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        var(--card-bg)
+    );
+
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 21px;
+
+    color: var(--ink);
+    box-shadow: var(--shadow);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.eco-module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.eco-module-card.scan {
+    --card-color: #1679ad;
+    --card-bg: #e2f3fc;
+}
+
+.eco-module-card.impact {
+    --card-color: #a65e18;
+    --card-bg: #fff0d5;
+}
+
+.eco-module-card.solution {
+    --card-color: #237a50;
+    --card-bg: #e0f5df;
+}
+
+.eco-module-card.play {
+    --card-color: #7650b3;
+    --card-bg: #eee5fc;
+}
+
+.eco-module-icon {
+    display: grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+
+    font-size: 28px;
+    border-radius: 15px;
+
+    background: var(--card-bg);
+}
+
+.eco-module-card h3 {
+    color: var(--card-color);
+    font-size: 24px;
+    margin: 15px 0 5px;
+}
+
+.eco-module-card p {
+    margin: 5px 0;
+}
+
+.eco-module-card small {
+    display: block;
+    color: var(--card-color);
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+
+/* 07. CAC THE NOI DUNG */
+
+.panel {
+    padding: clamp(18px, 2.5vw, 29px);
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+.library-item,
+.impact-card,
+.sp-detail,
+.sp-tile {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f1f8f2
+    );
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+
+    padding: clamp(15px, 2vw, 22px);
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+.library-item:hover,
+.impact-card:hover,
+.sp-detail:hover {
+    border-color: #a9cfb3;
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+}
+
+.library-item p,
+.impact-card p,
+.sp-detail p {
+    color: #345448;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.sp-detail h4,
+.sp-tile strong {
+    font-size: 18px;
+}
+
+.sp-tile span,
+.sp-kicker {
+    font-size: 14px;
+}
+
+.two-col,
+.three-col,
+.form-grid,
+.library {
+    gap: 18px;
+}
+
+
+/* 08. NAM NHOM CHAT THAI */
+
+.waste-list {
+    gap: 14px;
+}
+
+.waste-row {
+    grid-template-columns: 48px minmax(0,1fr);
+
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #f3f8f3
+    );
+
+    padding: 17px;
+    border-radius: 17px;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.waste-row:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow);
+}
+
+.waste-number {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+}
+
+.waste-row h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.waste-row p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.waste-wheel-svg {
+    max-width: 490px;
+}
+
+
+/* 09. NUT BAM VA O NHAP LIEU */
+
+.btn {
+    font-size: 15px;
+    min-height: 44px;
+
+    padding: 12px 19px;
+    border-radius: 13px;
+
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn.primary {
+    background: linear-gradient(
+        135deg,
+        #176b50,
+        #237b56
+    );
+
+    color: white;
+
+    box-shadow: 0 5px 14px rgba(23,107,80,.15);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn.small {
+    font-size: 14px;
+}
+
+.hero .btn.primary {
+    color: #103f35;
+    background: #c6f59c;
+    border-color: #c6f59c;
+}
+
+.hero .btn.primary:hover {
+    background: #dcf8c6;
+}
+
+input:not([type=checkbox]):not([type=range]):not([type=file]),
+select,
+textarea {
+    font-size: 16px;
+    padding: 12px 14px;
+
+    border-radius: 12px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+input:not([type=checkbox]):not([type=range]):not([type=file]):focus,
+select:focus,
+textarea:focus {
+    border-color: #62a67b;
+
+    box-shadow: 0 0 0 4px rgba(98,166,123,.14);
+}
+
+input[type=checkbox] {
+    width: 20px;
+    height: 20px;
+}
+
+:focus-visible {
+    outline: 3px solid #5a9859;
+    outline-offset: 3px;
+}
+
+
+/* 10. KHU VUC MO PHONG VA PHAN HOI */
+
+.visual,
+.preview {
+    background: radial-gradient(
+        circle,
+        #ffffff,
+        #e5f1e6
+    );
+
+    border-radius: 19px;
+    border: 1px solid #dce9dd;
+}
+
+.notice,
+.result {
+    border-radius: 14px;
+    border-left-width: 4px;
+    line-height: 1.75;
+}
+
+.big-number {
+    font-size: clamp(30px, 4vw, 45px);
+}
+
+.sequence {
+    padding: 15px;
+    border-radius: 14px;
+}
+
+.metrics article {
+    border-radius: 19px;
+    box-shadow: var(--shadow);
+}
+
+.metrics strong {
+    font-size: 37px;
+}
+
+.metrics small,
+.metrics span {
+    font-size: 14px;
+}
+
+
+/* 11. ECOPLAY */
+
+#game .ep-shell .ep-banner {
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            #7756b2,
+            transparent 70%
+        ),
+        linear-gradient(
+            135deg,
+            #203c35,
+            #414572
+        );
+
+    box-shadow: var(--shadow-hover);
+}
+
+#game .ep-shell .ep-stat small {
+    font-size: 14px;
+}
+
+#game .ep-shell .ep-level {
+    font-size: 14px;
+}
+
+#game .ep-shell .ep-bin strong {
+    font-size: 16px;
+}
+
+#game .ep-shell .ep-bin small {
+    font-size: 13px;
+}
+
+#game .ep-shell .ep-object {
+    background: radial-gradient(
+        circle,
+        #ffffff,
+        #eee7fa
+    );
+}
+
+#game .ep-shell .ep-bin:hover:not(:disabled) {
+    border-color: #7650b3;
+}
+
+
+/* 12. HIEU UNG CHUYEN MODULE */
+
+.view:not([hidden]) {
+    animation: ecoPageIn .35s ease-out both;
+}
+
+@keyframes ecoPageIn {
+    from {
+        opacity: .4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.eco-reveal {
+    animation: ecoReveal .45s ease-out both;
+}
+
+@keyframes ecoReveal {
+    from {
+        opacity: .45;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    font-size: 14px;
+}
+
+
+/* 13. RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: min(290px, 90vw);
+        background: #f5faf5;
+    }
+
+    .waste-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        max-height: 220px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .eco-module-grid,
+    .form-grid,
+    .three-col,
+    .library {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    .metrics strong {
+        font-size: 27px;
+    }
+
+    .metrics small,
+    .metrics span {
+        font-size: 11px;
+    }
+
+    .waste-row {
+        padding: 13px;
+    }
+
+    .waste-row h3 {
+        font-size: 17px;
+    }
+
+    #game .ep-shell .ep-bin strong {
+        font-size: 14px;
+    }
+}
+
+
+/* 14. HO TRO NGUOI DUNG NHAY CAM VOI CHUYEN DONG */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .panel {
+        box-shadow: none;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
