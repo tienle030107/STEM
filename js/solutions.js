@@ -678,196 +678,316 @@ ${scienceAdviceHTML(x)}
         `;
     };
 
+
     // =========================================================
     // 3. COMPOST LAB
     // =========================================================
 
-    function compost() {
+    let compostTrial = null;
 
-        const ratio =
-            +$('compost-ratio').value;
+    function drawCompost(ratio, air, finished = false) {
 
-        const moisture =
-            $('compost-moisture').value;
-
-        const air =
-            $('compost-air').checked;
-
-        const safe =
-            $('compost-safe').checked;
-
-        $('compost-ratio-label').textContent =
-            ratio + ':1';
-
-        const notes = [];
-
-        if (ratio < 2) {
-            notes.push(
-                'Vật liệu nâu đang ít. Mức tham khảo cho mô hình là khoảng 2–3 phần nâu cho 1 phần xanh theo thể tích.'
-            );
-        }
-
-        if (ratio > 3) {
-            notes.push(
-                'Vật liệu nâu đang khá nhiều. Hãy kiểm tra lại sự cân bằng với vật liệu xanh.'
-            );
-        }
-
-        if (moisture === 'dry') {
-            notes.push(
-                'Hỗn hợp quá khô có thể làm hoạt động phân hủy chậm.'
-            );
-        }
-
-        if (moisture === 'wet') {
-            notes.push(
-                'Hỗn hợp quá ướt có thể làm giảm thông khí.'
-            );
-        }
-
-        if (!air) {
-            notes.push(
-                'Thiếu thông khí. Cần cấu trúc thoáng và đảo trộn phù hợp.'
-            );
-        }
-
-        if (!safe) {
-            notes.push(
-                'Không triển khai thật khi nguyên liệu hoặc điều kiện giám sát chưa phù hợp.'
-            );
-        }
-
-        const result =
-            notes.length
-                ? notes.join(' ')
-                : 'Điều kiện mô phỏng đang ở mức thuận lợi: tỷ lệ nâu : xanh phù hợp, độ ẩm vừa phải và có thông khí.';
-
-        $('compost-result').className =
-            'notice ' + (notes.length ? 'warn' : '');
-
-        $('compost-result').textContent =
-            result;
+        const brownHeight = 145 * ratio / (ratio + 1);
 
         $('compost-art').innerHTML = `
-            <svg
-                viewBox="0 0 360 205"
+            <svg viewBox="0 0 360 250"
                 role="img"
-                aria-label="Thùng ủ mô phỏng"
-            >
+                aria-label="Mo hinh thung u compost">
 
-                <rect
-                    x="92"
-                    y="10"
-                    width="176"
-                    height="17"
-                    rx="5"
-                    fill="#3e7554"
-                />
+                <defs>
+                    <clipPath id="compost-bin-clip">
+                        <path d="M106 45H254L239 208H121Z"/>
+                    </clipPath>
+                </defs>
 
-                <path
-                    d="M102 27H258L242 190H118Z"
-                    fill="#c9e0ce"
-                    stroke="#3e7554"
-                    stroke-width="3"
-                />
+                <rect x="92" y="18" width="176" height="17"
+                    rx="5" fill="#396e54"/>
 
-                ${
-                    Array.from(
-                        { length: 12 },
-                        (_, i) => `
-                            <path
-                                d="
-                                    M${106 + i} ${34 + i * 12}
-                                    H${254 - i}
-                                    L${253 - i} ${46 + i * 12}
-                                    H${107 + i}Z
-                                "
-                                fill="${
-                                    i <
-                                    Math.round(
-                                        12 * ratio / (ratio + 1)
-                                    )
-                                        ? '#ad8a58'
-                                        : '#79a959'
-                                }"
-                            />
+                <path d="M100 36H260L246 217H114Z"
+                    fill="#d6e8d6"
+                    stroke="#396e54"
+                    stroke-width="3"/>
+
+                <g clip-path="url(#compost-bin-clip)">
+
+                    ${
+                        finished
+                        ? `
+                            <rect x="100" y="70"
+                                width="160" height="140"
+                                fill="#68513c"/>
                         `
-                    ).join('')
-                }
+                        : `
+                            <rect x="100" y="55"
+                                width="160" height="153"
+                                fill="#79a959"/>
+
+                            <rect x="100" y="55"
+                                width="160"
+                                height="${brownHeight}"
+                                fill="#ad8a58"/>
+                        `
+                    }
+
+                    ${
+                        Array.from(
+                            { length: 35 },
+                            (_, i) => `
+                                <path
+                                    d="M${125 + i * 37 % 105}
+                                    ${65 + i * 19 % 130}
+                                    l7 3 -4 5Z"
+                                    fill="${finished
+                                        ? '#b29b78'
+                                        : i % 2
+                                            ? '#d0b484'
+                                            : '#54793f'}"
+                                    opacity=".85"
+                                />
+                            `
+                        ).join('')
+                    }
+
+                </g>
 
                 ${
                     air
-                        ? [55, 85, 115, 145]
-                            .map(
-                                y => `
-                                <circle
-                                    cx="109"
-                                    cy="${y}"
-                                    r="3"
-                                    fill="#3e7554"
-                                />
-
-                                <path
-                                    d="M62 ${y}h36l-7 -5m7 5l-7 5"
-                                    stroke="#6398ad"
-                                    stroke-width="2"
-                                    fill="none"
-                                />
-                            `
-                            )
-                            .join('')
-                        : ''
+                    ? [65, 105, 145, 185].map(y => `
+                        <path
+                            d="M48 ${y}H106
+                               m-9 -6 9 6 -9 6"
+                            fill="none"
+                            stroke="#6398ad"
+                            stroke-width="3"/>
+                    `).join('')
+                    : ''
                 }
 
-                <text
-                    x="180"
-                    y="201"
+                <text x="180" y="238"
                     text-anchor="middle"
                     font-size="11"
-                    fill="#315a47"
-                >
-                    Mô hình tỷ lệ theo thể tích
+                    fill="#315a47">
+
+                    ${finished
+                        ? 'Minh hoa compost sau khi u chin'
+                        : 'Hon hop nguyen lieu ban dau'}
+
                 </text>
 
             </svg>
         `;
+    }
 
-        return {
+
+    function compost() {
+
+        const ratio = Number($('compost-ratio').value);
+
+        const air = $('compost-air').checked;
+
+        $('compost-ratio-label').textContent =
+            ratio + ':1';
+
+        drawCompost(ratio, air);
+
+        compostTrial = null;
+
+        $('compost-result').className = 'notice';
+
+        $('compost-result').textContent =
+            'Điều kiện đã thay đổi. Hãy chạy mô phỏng để quan sát kết quả.';
+
+        $('compost-stages').innerHTML = '';
+
+        $('compost-saved').textContent = '';
+
+        $('compost-save').disabled = true;
+    }
+
+
+    function runCompost() {
+
+        const ratio = Number($('compost-ratio').value);
+
+        const moisture = $('compost-moisture').value;
+
+        const air = $('compost-air').checked;
+
+        const safe = $('compost-safe').checked;
+
+        const hypothesis =
+            $('compost-hypothesis').value.trim();
+
+        const problems = [];
+
+        if (ratio < 2) {
+            problems.push(
+                'Ít vật liệu nâu: cần kiểm tra nguồn carbon và khả năng thông khí.'
+            );
+        }
+
+        if (ratio > 3) {
+            problems.push(
+                'Nhiều vật liệu nâu: cần kiểm tra sự cân bằng với nguồn nitrogen.'
+            );
+        }
+
+        if (moisture === 'dry') {
+            problems.push(
+                'Thiếu nước làm hạn chế hoạt động của vi sinh vật.'
+            );
+        }
+
+        if (moisture === 'wet') {
+            problems.push(
+                'Quá nhiều nước làm giảm khoảng trống chứa oxy.'
+            );
+        }
+
+        if (!air) {
+            problems.push(
+                'Thiếu oxy làm hạn chế quá trình phân giải hiếu khí và có thể gây mùi.'
+            );
+        }
+
+        if (!safe) {
+            problems.push(
+                'Nguyên liệu hoặc điều kiện giám sát chưa đảm bảo an toàn.'
+            );
+        }
+
+        const suitable = problems.length === 0;
+
+        const result = suitable
+            ? 'Điều kiện mô phỏng thuận lợi cho quá trình ủ hiếu khí.'
+            : 'Điều kiện chưa phù hợp theo quy tắc của mô hình.';
+
+        $('compost-result').className =
+            'notice ' + (suitable ? '' : 'warn');
+
+        $('compost-result').innerHTML = `
+            <h3>${esc(result)}</h3>
+
+            ${
+                suitable
+                ? `
+                    <p>
+                        Vi sinh vật có nguồn carbon,
+                        nitrogen, nước và oxy phù hợp
+                        để phân giải chất hữu cơ.
+                    </p>
+                `
+                : `
+                    <ul>
+                        ${problems.map(p =>
+                            `<li>${esc(p)}</li>`
+                        ).join('')}
+                    </ul>
+                `
+            }
+
+            <p class="hint">
+                Đây là đánh giá định tính,
+                không xác nhận compost thực tế đã hoàn thành.
+            </p>
+        `;
+
+        if (suitable) {
+
+            const stages = [
+                [
+                    '🌿 Chuẩn bị',
+                    'Phối hợp nguyên liệu nâu và xanh.'
+                ],
+                [
+                    '🦠 Phân giải',
+                    'Vi sinh vật chuyển hóa chất hữu cơ và giải phóng nhiệt.'
+                ],
+                [
+                    '🍂 Ổn định',
+                    'Hoạt động phân giải giảm dần khi nguyên liệu dễ phân hủy được sử dụng.'
+                ],
+                [
+                    '🌱 Ủ chín',
+                    'Compost tiếp tục ổn định trước khi được sử dụng phù hợp.'
+                ]
+            ];
+
+            $('compost-stages').innerHTML =
+                stages.map(([title, note]) => `
+                    <div class="library-item">
+                        <h3>${esc(title)}</h3>
+                        <p>${esc(note)}</p>
+                    </div>
+                `).join('');
+
+        } else {
+
+            $('compost-stages').innerHTML = `
+                <div class="library-item">
+                    <h3>Điều chỉnh điều kiện</h3>
+                    <p>
+                        Thay đổi các yếu tố chưa phù hợp
+                        rồi chạy mô phỏng lại để so sánh.
+                    </p>
+                </div>
+            `;
+        }
+
+        drawCompost(ratio, air, suitable);
+
+        compostTrial = {
             ratio,
-
-            moisture:
-                $('compost-moisture')
-                    .selectedOptions[0]
-                    .text,
-
+            moisture,
             air,
             safe,
+            hypothesis,
+            suitable,
+            problems,
             result,
-
-            limit:
-                'Mô phỏng định tính; không dự báo chính xác thời gian tạo compost.'
+            limit: 'Mô phỏng định tính'
         };
+
+        $('compost-save').disabled = false;
     }
+
 
     E.on(
         [
             'compost-ratio',
             'compost-moisture',
             'compost-air',
-            'compost-safe'
+            'compost-safe',
+            'compost-hypothesis'
         ],
         'input',
         compost
     );
 
-    $('compost-save').onclick =
-        () =>
-            E.record(
-                'compost',
-                'Thiết kế thùng ủ',
-                compost(),
-                ['compost']
+    $('compost-run').onclick = runCompost;
+
+    $('compost-save').onclick = () => {
+
+        if (!compostTrial) {
+
+            return E.toast(
+                'Hãy chạy mô phỏng trước.'
             );
+        }
+
+        E.record(
+            'compost',
+            'Thực nghiệm ủ phân hữu cơ',
+            compostTrial,
+            ['compost']
+        );
+
+        $('compost-saved').textContent =
+            '✓ Đã lưu kết quả thực nghiệm.';
+
+        $('compost-save').disabled = true;
+    };
+
 
     // =========================================================
     // 4. NHA MAY TAI CHE AO
@@ -876,201 +996,402 @@ ${scienceAdviceHTML(x)}
     const factoryData = {
 
         plastic: {
-            steps: [
-                'Thu gom',
-                'Phân loại',
-                'Làm sạch',
-                'Nghiền',
-                'Xử lý vật liệu',
-                'Sản phẩm mới'
-            ],
 
-            note:
-                'Quy trình được giản lược. Không phải mọi loại nhựa đều được xử lý bằng cùng một dây chuyền.'
+            intro:
+                'Khám phá cách nhựa phù hợp được thu hồi và chuyển thành nguyên liệu mới.',
+
+            product:
+                'Hạt nhựa tái chế, chậu cây hoặc các sản phẩm nhựa phù hợp.',
+
+            icon: '♻️',
+
+            steps: [
+
+                ['📦', 'Thu gom',
+                    'Tập hợp vật liệu nhựa đã qua sử dụng.'],
+
+                ['🔍', 'Phân loại polymer',
+                    'Tách những loại nhựa khác nhau để giảm vật liệu không tương thích.'],
+
+                ['💧', 'Làm sạch',
+                    'Loại bỏ cặn bẩn và tạp chất phù hợp.'],
+
+                ['⚙️', 'Nghiền',
+                    'Giảm kích thước vật liệu thành các mảnh nhỏ.'],
+
+                ['🏭', 'Gia công nhiệt',
+                    'Xử lý nhựa nhiệt dẻo phù hợp trong điều kiện công nghiệp.'],
+
+                ['🪴', 'Sản phẩm mới',
+                    'Chuyển nguyên liệu thu hồi thành sản phẩm mới.']
+            ]
         },
 
         paper: {
-            steps: [
-                'Thu gom',
-                'Phân loại',
-                'Tạo bột giấy',
-                'Loại tạp chất',
-                'Tạo tờ giấy',
-                'Sản phẩm mới'
-            ],
 
-            note:
-                'Giấy phủ lớp đặc biệt, bao bì nhiều lớp hoặc giấy nhiễm bẩn có thể cần quy trình khác.'
+            intro:
+                'Khám phá cách thu hồi sợi cellulose từ giấy và carton.',
+
+            product:
+                'Giấy tái chế, bìa carton và bao bì giấy.',
+
+            icon: '📚',
+
+            steps: [
+
+                ['📦', 'Thu gom',
+                    'Tập hợp giấy và carton phù hợp.'],
+
+                ['🔍', 'Phân loại',
+                    'Tách các loại giấy và loại bỏ vật liệu không phù hợp.'],
+
+                ['💧', 'Tạo bột giấy',
+                    'Đánh tơi giấy trong nước để thu hồi sợi cellulose.'],
+
+                ['⚙️', 'Loại tạp chất',
+                    'Sàng lọc vật liệu và tạp chất theo quy trình.'],
+
+                ['📄', 'Tạo tờ giấy',
+                    'Phân bố sợi, ép và làm khô giấy.'],
+
+                ['📚', 'Sản phẩm mới',
+                    'Sử dụng giấy thu hồi để sản xuất sản phẩm giấy mới.']
+            ]
         },
 
         metal: {
-            steps: [
-                'Thu gom',
-                'Phân loại kim loại',
-                'Loại tạp chất',
-                'Xử lý công nghiệp',
-                'Tạo vật liệu mới',
-                'Sản phẩm mới'
-            ],
 
-            note:
-                'Đây là mô hình giáo dục giản lược, không phải hướng dẫn vận hành thiết bị công nghiệp.'
+            intro:
+                'Khám phá cách thu hồi nhôm, thép và các kim loại phù hợp.',
+
+            product:
+                'Phôi kim loại, tấm kim loại hoặc các sản phẩm công nghiệp.',
+
+            icon: '🥫',
+
+            steps: [
+
+                ['📦', 'Thu gom',
+                    'Tập hợp vật liệu kim loại phù hợp.'],
+
+                ['🧲', 'Phân loại kim loại',
+                    'Tách các loại kim loại bằng phương pháp phù hợp, như dùng nam châm với vật liệu có từ tính.'],
+
+                ['🔍', 'Loại tạp chất',
+                    'Loại bỏ những thành phần không phù hợp.'],
+
+                ['🏭', 'Nấu luyện',
+                    'Xử lý kim loại bằng quy trình nhiệt công nghiệp phù hợp.'],
+
+                ['⚙️', 'Tạo phôi',
+                    'Tạo nguyên liệu kim loại phục vụ gia công.'],
+
+                ['🥫', 'Sản phẩm mới',
+                    'Chuyển vật liệu thu hồi thành sản phẩm phù hợp.']
+            ]
         },
 
         glass: {
-            steps: [
-                'Thu gom',
-                'Phân loại',
-                'Loại tạp chất',
-                'Nghiền vật liệu',
-                'Xử lý nhiệt công nghiệp',
-                'Sản phẩm thủy tinh mới'
-            ],
 
-            note:
-                'Không thao tác với thủy tinh vỡ trong hoạt động học sinh.'
+            intro:
+                'Khám phá quá trình thu hồi thủy tinh từ chai lọ phù hợp.',
+
+            product:
+                'Chai lọ hoặc các sản phẩm thủy tinh phù hợp.',
+
+            icon: '🍾',
+
+            steps: [
+
+                ['📦', 'Thu gom',
+                    'Tập hợp chai lọ thủy tinh được tiếp nhận.'],
+
+                ['🔍', 'Phân loại',
+                    'Phân loại thủy tinh theo yêu cầu của cơ sở xử lý.'],
+
+                ['🧹', 'Loại tạp chất',
+                    'Tách gốm sứ, kim loại và các vật liệu không tương thích.'],
+
+                ['⚙️', 'Nghiền',
+                    'Tạo mảnh thủy tinh thu hồi trong nhà máy.'],
+
+                ['🏭', 'Nấu chảy',
+                    'Xử lý nhiệt để tạo hỗn hợp thủy tinh nóng chảy.'],
+
+                ['🍾', 'Tạo hình',
+                    'Tạo hình và làm nguội có kiểm soát để sản xuất sản phẩm mới.']
+            ]
         }
     };
 
+
     let order = [];
+
+    let shuffled = [];
+
+    let factoryRecorded = false;
+
+
+    function shuffleSteps(length) {
+
+        const list =
+            Array.from({ length }, (_, i) => i);
+
+        for (let i = list.length - 1; i > 0; i--) {
+
+            const j =
+                Math.floor(Math.random() * (i + 1));
+
+            [list[i], list[j]] =
+                [list[j], list[i]];
+        }
+
+        if (list.every((n, i) => n === i)) {
+            list.reverse();
+        }
+
+        return list;
+    }
+
 
     function factory() {
 
         const data =
-            factoryData[
-                $('factory-type').value
-            ];
+            factoryData[$('factory-type').value];
 
-        const seq =
-            data.steps;
+        const steps = data.steps;
 
-        $('factory-options').innerHTML =
-            '';
+        $('factory-intro').textContent =
+            data.intro;
 
-        [...seq]
-            .reverse()
-            .forEach(step => {
+        $('factory-progress').textContent =
+            `Đã chọn ${order.length}/${steps.length} công đoạn`;
 
-                const b =
-                    document.createElement(
-                        'button'
-                    );
+        $('factory-options').innerHTML = '';
 
-                b.className =
-                    'btn small';
+        shuffled.forEach(index => {
 
-                b.textContent =
-                    step;
+            const step = steps[index];
 
-                b.disabled =
-                    order.includes(step);
+            const button =
+                document.createElement('button');
 
-                b.onclick =
-                    () => {
+            button.type = 'button';
 
-                        order.push(step);
+            button.className = 'btn';
 
-                        factory();
-                    };
+            button.style.minHeight = '75px';
 
-                $('factory-options')
-                    .append(b);
-            });
+            button.innerHTML = `
+                <span style="font-size:24px">
+                    ${esc(step[0])}
+                </span>
+
+                <span>${esc(step[1])}</span>
+            `;
+
+            button.disabled = order.includes(index);
+
+            button.onclick = () => {
+
+                order.push(index);
+
+                clearFactoryFeedback();
+
+                factory();
+            };
+
+            $('factory-options').append(button);
+        });
 
         $('factory-order').innerHTML =
-            order
-                .map(
-                    (s, i) =>
-                        `<span>${i + 1}. ${esc(s)}</span>`
-                )
-                .join('');
+            order.length
+                ? order.map((index, i) => `
+                    <span>
+                        ${i + 1}.
+                        ${esc(steps[index][0])}
+                        ${esc(steps[index][1])}
+                    </span>
+                `).join('')
+                : '<p>Chọn công đoạn đầu tiên.</p>';
+
+        $('factory-check').disabled =
+            order.length !== steps.length;
+
+        $('factory-undo').disabled =
+            !order.length;
     }
+
+
+    function clearFactoryFeedback() {
+
+        $('factory-result').className = 'notice';
+
+        $('factory-result').textContent =
+            'Hoàn thành dây chuyền để xem kết quả.';
+
+        $('factory-explanation').innerHTML = '';
+
+        $('factory-product').innerHTML = '';
+    }
+
 
     function reset() {
 
         order = [];
 
+        factoryRecorded = false;
+
+        const data =
+            factoryData[$('factory-type').value];
+
+        shuffled =
+            shuffleSteps(data.steps.length);
+
+        clearFactoryFeedback();
+
         factory();
-
-        $('factory-result').className =
-            'notice';
-
-        $('factory-result').textContent =
-            'Chọn các công đoạn theo thứ tự bạn cho là phù hợp.';
     }
 
-    $('factory-type').onchange =
-        reset;
 
-    $('factory-reset').onclick =
-        reset;
+    $('factory-type').onchange = reset;
 
-    $('factory-check').onclick =
-        () => {
+    $('factory-reset').onclick = reset;
 
-            const data =
-                factoryData[
-                    $('factory-type').value
-                ];
+    $('factory-undo').onclick = () => {
 
-            const seq =
-                data.steps;
+        order.pop();
 
-            if (
-                order.length !==
-                seq.length
-            ) {
+        clearFactoryFeedback();
 
-                $('factory-result').className =
-                    'notice warn';
+        factory();
+    };
 
-                $('factory-result').textContent =
-                    'Bạn chưa chọn đủ các công đoạn.';
 
-                return;
-            }
+    $('factory-check').onclick = () => {
 
-            const correct =
-                seq.every(
-                    (step, i) =>
-                        step === order[i]
-                );
+        const data =
+            factoryData[$('factory-type').value];
 
-            if (correct) {
+        const steps = data.steps;
 
-                $('factory-result').className =
-                    'notice';
+        if (order.length !== steps.length) {
 
-                $('factory-result').textContent =
-                    'Đúng trình tự mô phỏng. ' +
-                    data.note;
+            return E.toast(
+                'Hãy chọn đủ công đoạn.'
+            );
+        }
 
-                E.record(
-                    'factory',
+        const correctCount =
+            order.filter((n, i) => n === i).length;
 
-                    'Dây chuyền ' +
-                        $('factory-type')
-                            .selectedOptions[0]
-                            .text,
+        const correct =
+            correctCount === steps.length;
 
-                    {
-                        order: [...order],
-                        note: data.note
-                    },
+        $('factory-result').className =
+            'notice ' + (correct ? '' : 'warn');
 
-                    ['epaRecycle']
-                );
+        if (!correct) {
 
-            } else {
+            const firstError =
+                order.findIndex((n, i) => n !== i);
 
-                $('factory-result').className =
-                    'notice warn';
+            $('factory-result').innerHTML = `
+                <h3>
+                    ${correctCount}/${steps.length}
+                    công đoạn đúng vị trí
+                </h3>
 
-                $('factory-result').textContent =
-                    'Chưa đúng. Gợi ý: trước khi xử lý vật liệu, cần thu gom, phân loại và loại tạp chất phù hợp.';
-            }
-        };
+                <p>
+                    Hãy xem lại công đoạn số
+                    ${firstError + 1}.
+                    Sử dụng Hoàn tác hoặc Làm lại để điều chỉnh.
+                </p>
+            `;
 
+            $('factory-explanation').innerHTML =
+                order.map((n, i) => `
+                    <p>
+                        ${n === i ? '✓' : '✗'}
+                        ${i + 1}. ${esc(steps[n][1])}
+                    </p>
+                `).join('');
+
+            $('factory-product').innerHTML = '';
+
+            return;
+        }
+
+        $('factory-result').innerHTML = `
+            <h3>✓ Hoàn thành dây chuyền!</h3>
+
+            <p>
+                Em đã sắp xếp đúng toàn bộ
+                ${steps.length} công đoạn.
+            </p>
+        `;
+
+        $('factory-explanation').innerHTML = `
+            <h3>Cơ sở khoa học của từng công đoạn</h3>
+
+            <div class="form-grid">
+
+                ${steps.map((step, i) => `
+                    <div class="library-item">
+                        <h3>
+                            ${i + 1}.
+                            ${esc(step[0])}
+                            ${esc(step[1])}
+                        </h3>
+
+                        <p>${esc(step[2])}</p>
+                    </div>
+                `).join('')}
+
+            </div>
+        `;
+
+        $('factory-product').innerHTML = `
+            <div class="library-item"
+                style="margin-top:16px;text-align:center">
+
+                <p style="font-size:48px">
+                    ${esc(data.icon)}
+                </p>
+
+                <h3>Sản phẩm đầu ra</h3>
+
+                <p>${esc(data.product)}</p>
+
+                <p class="hint">
+                    Sản phẩm minh họa.
+                    Đầu ra thực tế phụ thuộc chất lượng vật liệu
+                    và công nghệ của cơ sở tái chế.
+                </p>
+
+                ${E.sources(['epaRecycle'])}
+
+            </div>
+        `;
+
+        if (!factoryRecorded) {
+
+            E.record(
+                'factory',
+                'Hoàn thành dây chuyền ' +
+                    $('factory-type')
+                        .selectedOptions[0].text,
+                {
+                    material: $('factory-type').value,
+                    order: order.map(i => steps[i][1]),
+                    product: data.product
+                },
+                ['epaRecycle']
+            );
+
+            factoryRecorded = true;
+        }
+    };
     // =========================================================
     // 5. THU THACH THIET KE STEM
     // =========================================================
