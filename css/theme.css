@@ -1511,3 +1511,24 @@ input[type="range"] {
 }
 
 }
+/* ===== Sửa ô liên kết EcoScan trong module 2 ===== */
+#decomp .notice,
+#decomp .notice *,
+#decomp .link-note,
+#decomp .link-note *,
+#decomp .scan-link,
+#decomp .scan-link * {
+    color: #183b2b !important;
+}
+
+#decomp .notice strong,
+#decomp .link-note strong,
+#decomp .scan-link strong {
+    color: #0f5132 !important;
+}
+
+#decomp .notice a,
+#decomp .link-note a,
+#decomp .scan-link a {
+    color: #0b6b52 !important;
+}
