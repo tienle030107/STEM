@@ -1392,95 +1392,346 @@ ${scienceAdviceHTML(x)}
             factoryRecorded = true;
         }
     };
+
     // =========================================================
     // 5. THU THACH THIET KE STEM
     // =========================================================
 
     const designChallenges = [
 
-        {
-            id: 'plastic-canteen',
+        // NHOM 1: CHAT THAI THUC PHAM
 
-            title:
-                'Giảm rác nhựa dùng một lần tại căn tin',
+        {
+            title: 'Giảm lãng phí thực phẩm tại căn tin',
 
             prompt:
-                'Căn tin trường phát sinh nhiều ly và ống hút nhựa dùng một lần mỗi ngày. Hãy thiết kế một phương án giúp giảm lượng rác này nhưng vẫn đảm bảo vệ sinh, thuận tiện và khả thi trong trường học.',
-
-            source:
-                'bank'
+                'Sau giờ ăn trưa, căn tin trường còn nhiều thức ăn thừa. Hãy thiết kế giải pháp giảm lượng thực phẩm bị bỏ đi và xây dựng cách đo lường hiệu quả.'
         },
 
         {
-            id: 'food-waste',
-
-            title:
-                'Giảm lãng phí thực phẩm tại căn tin',
+            title: 'Tận dụng vỏ rau củ và trái cây',
 
             prompt:
-                'Sau giờ ăn trưa, căn tin trường thường còn nhiều cơm, rau và thức ăn thừa. Hãy thiết kế một giải pháp giúp giảm lượng thực phẩm bị bỏ đi và tổ chức thu gom phần hữu cơ còn lại phù hợp.',
-
-            source:
-                'compost'
+                'Căn tin phát sinh nhiều vỏ rau củ và trái cây mỗi ngày. Hãy thiết kế phương án thu gom và tận dụng chất thải hữu cơ phù hợp với điều kiện của trường.'
         },
 
         {
-            id: 'paper-classroom',
-
-            title:
-                'Giảm lãng phí giấy trong lớp học',
+            title: 'Biến lá cây khô thành tài nguyên',
 
             prompt:
-                'Lớp học sử dụng nhiều giấy in một mặt, giấy nháp và tài liệu chỉ dùng một lần. Hãy thiết kế một phương án giúp giảm lượng giấy tiêu thụ và tăng khả năng tái sử dụng hoặc thu hồi giấy sạch.',
-
-            source:
-                'epaRecycle'
+                'Sân trường có nhiều lá cây khô sau mỗi ngày vệ sinh. Hãy đề xuất cách tận dụng lá cây thay vì đốt hoặc bỏ chung với rác sinh hoạt.'
         },
 
         {
-            id: 'metal-glass-event',
-
-            title:
-                'Thu gom lon và chai sau sự kiện trường',
+            title: 'Thiết kế điểm thu gom rác hữu cơ',
 
             prompt:
-                'Sau một hoạt động ngoại khóa, sân trường xuất hiện nhiều lon nước và chai thủy tinh. Hãy thiết kế một hệ thống thu gom giúp phân loại đúng, thuận tiện cho học sinh và hạn chế nguy cơ từ vật sắc hoặc chai vỡ.',
+                'Rác thực phẩm tại trường thường bị bỏ chung với bao bì nhựa. Hãy thiết kế điểm thu gom giúp hạn chế nhiễm bẩn, mùi hôi và côn trùng.'
+        },
 
-            source:
-                'epaRecycle'
+
+        // NHOM 2: RAC NHUA
+
+        {
+            title: 'Giảm rác nhựa dùng một lần tại căn tin',
+
+            prompt:
+                'Căn tin trường phát sinh nhiều ly và ống hút nhựa dùng một lần. Hãy thiết kế phương án giảm lượng rác này nhưng vẫn đảm bảo vệ sinh và thuận tiện.'
         },
 
         {
-            id: 'hazard-school',
-
-            title:
-                'Thu gom pin và rác điện tử nhỏ an toàn',
+            title: 'Thay thế túi nylon dùng một lần',
 
             prompt:
-                'Trong trường có pin cũ, bóng đèn và một số thiết bị điện tử nhỏ nhưng chưa có điểm thu gom riêng. Hãy thiết kế một giải pháp thu gom an toàn, tránh để các vật này bị bỏ chung với rác sinh hoạt.',
+                'Học sinh thường sử dụng túi nylon khi mua đồ ăn sáng. Hãy đề xuất một giải pháp thay thế phù hợp, có chi phí hợp lý và dễ triển khai.'
+        },
 
-            source:
-                'guide'
+        {
+            title: 'Thiết kế hệ thống thu hồi chai nhựa',
+
+            prompt:
+                'Nhiều chai nhựa sau khi sử dụng bị bỏ vào thùng rác hỗn hợp. Hãy thiết kế hệ thống thu hồi chai nhựa phù hợp với điều kiện tiếp nhận của đơn vị tái chế.'
+        },
+
+        {
+            title: 'Giảm hộp xốp trong trường học',
+
+            prompt:
+                'Một số hàng quán sử dụng hộp xốp để đựng thức ăn. Hãy thiết kế phương án giảm sử dụng hộp xốp, cân nhắc tính an toàn, chi phí và tác động môi trường.'
+        },
+
+
+        // NHOM 3: GIAY VA BIA CARTON
+
+        {
+            title: 'Giảm lãng phí giấy trong lớp học',
+
+            prompt:
+                'Lớp học sử dụng nhiều giấy in một mặt và tài liệu chỉ dùng một lần. Hãy thiết kế phương án giảm lượng giấy tiêu thụ và tăng khả năng tái sử dụng.'
+        },
+
+        {
+            title: 'Tận dụng bìa carton đã qua sử dụng',
+
+            prompt:
+                'Nhà trường nhận được nhiều hộp carton từ các đơn hàng. Hãy thiết kế một sản phẩm hữu ích từ carton sạch hoặc phương án thu hồi phù hợp.'
+        },
+
+        {
+            title: 'Thu gom hộp sữa giấy nhiều lớp',
+
+            prompt:
+                'Sau giờ ra chơi, nhiều hộp sữa giấy bị bỏ chung với rác thực phẩm. Hãy thiết kế cách thu gom phù hợp với đặc điểm cấu tạo nhiều lớp của loại bao bì này.'
+        },
+
+        {
+            title: 'Xây dựng góc giấy tái sử dụng',
+
+            prompt:
+                'Nhiều giấy nháp còn sử dụng được nhưng bị vứt bỏ. Hãy thiết kế một góc giấy tái sử dụng trong lớp và đề xuất cách đánh giá hiệu quả.'
+        },
+
+
+        // NHOM 4: KIM LOAI VA THUY TINH
+
+        {
+            title: 'Thu gom lon nước sau sự kiện',
+
+            prompt:
+                'Sau một sự kiện thể thao, sân trường xuất hiện nhiều lon nước đã sử dụng. Hãy thiết kế phương án thu gom và chuyển giao tái chế an toàn.'
+        },
+
+        {
+            title: 'Thu hồi chai lọ thủy tinh an toàn',
+
+            prompt:
+                'Một số chai lọ thủy tinh bị bỏ chung với rác thông thường. Hãy thiết kế hệ thống thu gom riêng để giảm nguy cơ vỡ và hỗ trợ thu hồi vật liệu.'
+        },
+
+        {
+            title: 'Phân loại kim loại và thủy tinh',
+
+            prompt:
+                'Lon kim loại và chai thủy tinh thường được thu gom chung. Hãy đề xuất cách phân loại phù hợp dựa trên sự khác biệt về tính chất vật liệu.'
+        },
+
+        {
+            title: 'Thiết kế sự kiện ít rác bao bì',
+
+            prompt:
+                'Trường chuẩn bị tổ chức một ngày hội có nhiều gian hàng đồ uống. Hãy xây dựng phương án giảm phát sinh lon, chai và tổ chức thu hồi bao bì an toàn.'
+        },
+
+
+        // NHOM 5: RAC NGUY HAI VA KHO TAI CHE
+
+        {
+            title: 'Xây dựng điểm thu gom pin cũ',
+
+            prompt:
+                'Nhiều học sinh bỏ pin đã sử dụng vào thùng rác thông thường. Hãy thiết kế hệ thống thu gom chuyên biệt do người có trách nhiệm quản lý.'
+        },
+
+        {
+            title: 'Quản lý thiết bị điện tử hỏng',
+
+            prompt:
+                'Nhà trường có nhiều dây cáp, chuột máy tính và thiết bị điện tử không còn sử dụng. Hãy đề xuất phương án kiểm kê và chuyển giao cho đơn vị tiếp nhận phù hợp.'
+        },
+
+        {
+            title: 'Xử lý bóng đèn hỏng an toàn',
+
+            prompt:
+                'Một số bóng đèn trong trường đã hỏng. Hãy xây dựng phương án báo cáo, cách ly khu vực có nguy cơ và chuyển giao cho người phụ trách. Học sinh không trực tiếp xử lý bóng đèn.'
+        },
+
+        {
+            title: 'Ngăn chất thải nguy hại lẫn vào rác thường',
+
+            prompt:
+                'Bao bì còn hóa chất, pin cũ và các vật dụng không xác định đôi khi bị bỏ chung với rác sinh hoạt. Hãy thiết kế hệ thống nhận diện, cảnh báo và hướng dẫn báo người phụ trách.'
         }
+
     ];
 
-    let designChallengeIndex = 0;
+
+    // =========================================================
+    // QUAN LY NGAN HANG THU THACH
+    // =========================================================
+
+    let challengeQueue = [];
+
+    let currentChallenge = null;
+
+
+    function shuffleChallenges() {
+
+        const list = [...designChallenges];
+
+        for (let i = list.length - 1; i > 0; i--) {
+
+            const j =
+                Math.floor(Math.random() * (i + 1));
+
+            [list[i], list[j]] =
+                [list[j], list[i]];
+        }
+
+        // Tranh lap lai ngay khi bat dau vong moi
+
+        if (
+            currentChallenge &&
+            list[0] === currentChallenge &&
+            list.length > 1
+        ) {
+
+            [list[0], list[1]] =
+                [list[1], list[0]];
+        }
+
+        return list;
+    }
+
+
+    // =========================================================
+    // CAC TIEU CHI TU DANH GIA
+    // =========================================================
+
+    const designChecks = [
+
+        [
+            'design-reduce',
+            'giảm lượng rác phát sinh'
+        ],
+
+        [
+            'design-safe',
+            'vệ sinh và an toàn'
+        ],
+
+        [
+            'design-feasible',
+            'tính khả thi trong trường học'
+        ],
+
+        [
+            'design-measure',
+            'khả năng đo lường hiệu quả'
+        ]
+
+    ];
+
+
+    function evaluateDesign() {
+
+        const plan =
+            $('design-plan').value.trim();
+
+        const test =
+            $('design-test').value.trim();
+
+        const selected =
+            designChecks.filter(
+                ([id]) => $(id).checked
+            );
+
+        const missing =
+            designChecks.filter(
+                ([id]) => !$(id).checked
+            );
+
+        const result = $('design-result');
+
+        if (!plan || !test) {
+
+            result.className = 'notice';
+
+            result.textContent =
+                'Hãy mô tả phương án và xác định cách kiểm thử trước khi hoàn thành phần tự đánh giá.';
+
+            return;
+        }
+
+        if (missing.length) {
+
+            result.className = 'notice warn';
+
+            result.innerHTML = `
+
+                <h3>
+                    Đã tự đánh giá ${selected.length}/4 tiêu chí
+                </h3>
+
+                <p>Em hãy tiếp tục cân nhắc:</p>
+
+                <ul>
+
+                    ${missing.map(
+                        ([id, label]) =>
+                            `<li>${esc(label)}</li>`
+                    ).join('')}
+
+                </ul>
+
+                <p class="hint">
+                    Đây là phản hồi dựa trên
+                    các tiêu chí em tự lựa chọn,
+                    không phải kết quả chấm điểm tự động.
+                </p>
+            `;
+
+        } else {
+
+            result.className = 'notice';
+
+            result.innerHTML = `
+
+                <h3>
+                    ✓ Hoàn thành tự đánh giá phương án
+                </h3>
+
+                <p>
+                    Em đã xem xét đầy đủ bốn tiêu chí:
+                    giảm phát sinh, an toàn,
+                    tính khả thi và khả năng đo lường.
+                </p>
+
+                <p>
+                    Hãy trao đổi với giáo viên hoặc
+                    các thành viên trong nhóm để
+                    tiếp tục hoàn thiện giải pháp.
+                </p>
+
+                <p class="hint">
+                    Kết quả tự đánh giá không thay thế
+                    việc kiểm chứng giải pháp thực tế.
+                </p>
+            `;
+        }
+    }
+
+
+    // =========================================================
+    // HIEN THI THU THACH
+    // =========================================================
 
     function renderDesignChallenge(resetForm = false) {
 
-        const challenge =
-            designChallenges[
-                designChallengeIndex
-            ];
+        if (challengeQueue.length === 0) {
+
+            challengeQueue =
+                shuffleChallenges();
+        }
+
+        currentChallenge =
+            challengeQueue.shift();
 
         $('design-challenge-title').textContent =
-            challenge.title;
+            currentChallenge.title;
 
         $('design-challenge-text').textContent =
-            challenge.prompt;
-
-        $('design-challenge-count').textContent =
-            `Thử thách ${designChallengeIndex + 1} / ${designChallenges.length}`;
+            currentChallenge.prompt;
 
         if (resetForm) {
 
@@ -1488,175 +1739,59 @@ ${scienceAdviceHTML(x)}
 
             $('design-test').value = '';
 
-            [
-                'design-reduce',
-                'design-safe',
-                'design-feasible',
-                'design-measure'
-            ].forEach(
-                id => {
-                    $(id).checked = false;
-                }
-            );
+            designChecks.forEach(([id]) => {
 
-            $('design-result').className =
-                'notice';
-
-            $('design-result').textContent =
-                'Viết phương án, xác định tiêu chí kiểm thử và đánh giá theo bốn tiêu chí trên.';
+                $(id).checked = false;
+            });
         }
+
+        $('design-result').className =
+            'notice';
+
+        $('design-result').textContent =
+            'Hãy đề xuất phương án, xác định cách kiểm thử và tự đánh giá theo bốn tiêu chí.';
     }
 
-    $('design-change').onclick =
-        () => {
 
-            designChallengeIndex =
-                (
-                    designChallengeIndex + 1
-                )
-                %
-                designChallenges.length;
+    $('design-change').onclick = () => {
 
-            renderDesignChallenge(true);
-        };
+        const hasInput =
+            $('design-plan').value.trim() ||
+            $('design-test').value.trim();
 
-    $('design-save').onclick =
-        () => {
+        if (hasInput) {
 
-            const challenge =
-                designChallenges[
-                    designChallengeIndex
-                ];
-
-            const plan =
-                $('design-plan')
-                    .value
-                    .trim();
-
-            const test =
-                $('design-test')
-                    .value
-                    .trim();
-
-            if (!plan || !test) {
-
-                return E.toast(
-                    'Điền phương án và tiêu chí kiểm thử.'
-                );
-            }
-
-            const checks = [
-
-                [
-                    'design-reduce',
-                    'giảm phát sinh'
-                ],
-
-                [
-                    'design-safe',
-                    'vệ sinh và an toàn'
-                ],
-
-                [
-                    'design-feasible',
-                    'tính khả thi'
-                ],
-
-                [
-                    'design-measure',
-                    'khả năng đo lường'
-                ]
-            ];
-
-            const selected =
-                checks
-                    .filter(
-                        ([id]) =>
-                            $(id).checked
-                    )
-                    .map(
-                        ([, label]) =>
-                            label
-                    );
-
-            const missing =
-                checks
-                    .filter(
-                        ([id]) =>
-                            !$(id).checked
-                    )
-                    .map(
-                        ([, label]) =>
-                            label
-                    );
-
-            $('design-result').className =
-                'notice ' +
-                (
-                    missing.length
-                        ? 'warn'
-                        : ''
-                );
-
-            if (missing.length) {
-
-                $('design-result').innerHTML =
-                    `
-                        Phương án đã xét
-                        <strong>${selected.length}/4</strong>
-                        tiêu chí.
-                        Hãy cân nhắc thêm:
-                        <strong>${esc(missing.join(', '))}</strong>.
-                    `;
-
-            } else {
-
-                $('design-result').innerHTML =
-                    `
-                        Phương án đã xem xét đủ
-                        <strong>4/4 tiêu chí</strong>:
-                        giảm phát sinh,
-                        vệ sinh và an toàn,
-                        tính khả thi
-                        và khả năng đo lường.
-                    `;
-            }
-
-            E.record(
-                'design',
-
-                'Thiết kế giải pháp – ' +
-                    challenge.title,
-
-                {
-                    challengeId:
-                        challenge.id,
-
-                    challenge:
-                        challenge.title,
-
-                    situation:
-                        challenge.prompt,
-
-                    plan,
-
-                    test,
-
-                    criteria:
-                        selected,
-
-                    missing
-                },
-
-                [
-                    challenge.source
-                ]
+            const agree = window.confirm(
+                'Đổi thử thách sẽ xóa nội dung phương án hiện tại. Em có muốn tiếp tục không?'
             );
 
-            E.toast(
-                'Đã lưu phương án thiết kế.'
-            );
-        };
+            if (!agree) return;
+        }
+
+        renderDesignChallenge(true);
+    };
+
+
+    // Tu dong phan hoi khi hoc sinh nhap noi dung
+
+    E.on(
+        [
+            'design-plan',
+            'design-test'
+        ],
+        'input',
+        evaluateDesign
+    );
+
+
+    // Tu dong phan hoi khi danh dau tieu chi
+
+    E.on(
+        designChecks.map(([id]) => id),
+        'change',
+        evaluateDesign
+    );
+
 
     // =========================================================
     // KHOI TAO
