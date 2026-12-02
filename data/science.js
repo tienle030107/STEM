@@ -53,13 +53,13 @@ window.ECO_DATA = {
             note: 'Giảm phát sinh và thay đổi hành vi.'
         }
     },
-    groups: {
-        food: 'Thực phẩm / hữu cơ',
-        plastic: 'Nhựa',
-        paper: 'Giấy / carton',
-        metal: 'Kim loại / thủy tinh',
-        other: 'Nguy hại / khó thu hồi khác'
-    },
+ groups: {
+    food: 'Chất thải thực phẩm',
+    plastic: 'Rác nhựa',
+    paper: 'Giấy và Bìa carton',
+    metal: 'Kim loại và Thủy tinh',
+    other: 'Rác thải nguy hại và Rác khó tái chế khác'
+},
     /* ID là nhãn khuyến nghị khi huấn luyện Teachable Machine. */
     items: [
         {
