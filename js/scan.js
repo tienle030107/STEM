@@ -10,6 +10,9 @@
         $('scan-result').className = 'result ' + d.tone;
         $('scan-result').innerHTML = profiles.render({x, decision:d, last, image, polymer:$('scan-polymer').value, confirmed:$('scan-confirm').checked});
         $('scan-save').disabled = !$('scan-confirm').checked;
+        document.dispatchEvent(
+    new Event('eco:scan-updated')
+);
     };
     const resetDetails = () => {
         $('scan-polymer').value = 'unknown';
