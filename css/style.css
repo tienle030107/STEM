@@ -365,3 +365,142 @@ footer { text-align: center; color: var(--muted); padding: 15px; font-size: 12px
     }
 
 }
+/* ===== SIDEBAR MODULE COLORS ===== */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nav-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border-radius: 22px;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.nav-card strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.nav-card small {
+  display: block;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+.nav-badge {
+  min-width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.nav-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* Trang chủ */
+.nav-home {
+  background: linear-gradient(135deg, #f4fff4, #ddf7df);
+  border-color: #9dd39f;
+  color: #14532d;
+}
+.nav-home .nav-badge {
+  background: #ffffff;
+  color: #14532d;
+}
+
+/* EcoScan - xanh dương */
+.nav-ecoscan {
+  background: linear-gradient(135deg, #e7f4ff, #cfe8ff);
+  border-color: #7bb8f2;
+  color: #0f4c81;
+}
+.nav-ecoscan .nav-badge {
+  background: #ffffff;
+  color: #0f4c81;
+}
+
+/* EcoImpact - cam đỏ */
+.nav-ecoimpact {
+  background: linear-gradient(135deg, #fff0e3, #ffd7bd);
+  border-color: #f29a5a;
+  color: #a64700;
+}
+.nav-ecoimpact .nav-badge {
+  background: #fffaf5;
+  color: #a64700;
+}
+
+/* EcoSolution - xanh lá */
+.nav-ecosolution {
+  background: linear-gradient(135deg, #ecffe8, #d3f5ca);
+  border-color: #7fcf6a;
+  color: #216a1f;
+}
+.nav-ecosolution .nav-badge {
+  background: #f9fff8;
+  color: #216a1f;
+}
+
+/* EcoPlay - tím */
+.nav-ecoplay {
+  background: linear-gradient(135deg, #f4eaff, #e7d4ff);
+  border-color: #b186ea;
+  color: #6b34a8;
+}
+.nav-ecoplay .nav-badge {
+  background: #fffaff;
+  color: #6b34a8;
+}
+
+/* Thư viện nguồn - xanh ngọc */
+.nav-library {
+  background: linear-gradient(135deg, #e7fff8, #cff5ea);
+  border-color: #73cfb4;
+  color: #16645a;
+}
+.nav-library .nav-badge {
+  background: #ffffff;
+  color: #16645a;
+}
+
+/* trạng thái active */
+.nav-card.active {
+  transform: translateX(4px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.14);
+}
+
+.nav-home.active {
+  border-color: #4caf50;
+}
+.nav-ecoscan.active {
+  border-color: #2f80ed;
+}
+.nav-ecoimpact.active {
+  border-color: #f97316;
+}
+.nav-ecosolution.active {
+  border-color: #3fb950;
+}
+.nav-ecoplay.active {
+  border-color: #a855f7;
+}
+.nav-library.active {
+  border-color: #14b8a6;
+}
