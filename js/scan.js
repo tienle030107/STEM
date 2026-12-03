@@ -16,162 +16,6 @@
         metal: '#536579',
         other: '#a34740'
     };
-
-
-    function buildCandidates(predictions) {
-
-        const candidates = new Map();
-
-        for (const prediction of predictions) {
-
-            if (prediction.probability < 0.20) {
-                continue;
-            }
-
-            const mapped =
-                profiles.resolve(prediction.className);
-
-            if (!mapped || mapped === 'unknown') {
-                continue;
-            }
-
-            const x = item(mapped);
-
-            const groupId = 'group_' + x.group;
-
-            const group = data.items.find(
-                y => y.id === groupId
-            );
-
-            if (!group) continue;
-
-            const existing =
-                candidates.get(groupId);
-
-            if (
-                !existing ||
-                prediction.probability > existing.score
-            ) {
-
-                candidates.set(groupId, {
-                    id: groupId,
-                    name: group.name,
-                    group: group.group,
-                    score: prediction.probability
-                });
-            }
-        }
-
-        return [...candidates.values()]
-
-            .sort((a, b) => b.score - a.score)
-
-            .slice(0, 3);
-    }
-
-
-    function candidateHTML() {
-
-        if (
-            !last ||
-            last.accepted !== false ||
-            !last.candidates?.length
-        ) {
-            return '';
-        }
-
-        const selected = $('scan-item').value;
-
-        return `
-
-            <section class="scan-candidates">
-
-                <p class="eyebrow">
-                    KHAM PHA CUNG AI
-                </p>
-
-                <h2>
-                    Khám phá nhóm chất thải tiềm năng
-                </h2>
-
-                <p>
-                    AI chưa đủ căn cứ để xác định
-                    chính xác nhóm chất thải.
-                    Hãy khám phá và so sánh kiến thức
-                    của các nhóm bên dưới.
-                </p>
-
-                <div class="candidate-list">
-
-                    ${last.candidates.map(c => `
-
-                        <button
-                            type="button"
-                            class="candidate-card
-                                ${selected === c.id
-                                    ? 'active' : ''}"
-                            data-candidate="${esc(c.id)}"
-                            aria-pressed="${selected === c.id}"
-                            style="--candidate-color:
-                                ${candidateColors[c.group]}"
-                        >
-
-                            <div class="candidate-top">
-
-                                <strong>
-                                    ${esc(c.name)}
-                                </strong>
-
-                                <span class="candidate-score">
-                                    ${E.fmt(c.score * 100, 1)}%
-                                </span>
-
-                            </div>
-
-                            <div class="candidate-track">
-
-                                <div
-                                    class="candidate-fill"
-                                    style="width:${c.score * 100}%"
-                                ></div>
-
-                            </div>
-
-                            <small>
-                                ${selected === c.id
-
-                                    ? '✓ Đang xem kiến thức khoa học'
-
-                                    : 'Khám phá kiến thức →'}
-                            </small>
-
-                        </button>
-
-                    `).join('')}
-
-                </div>
-
-                <p class="candidate-note">
-                    Các nhóm trên là những khả năng
-                    dự đoán của AI, không khẳng định
-                    ảnh chứa nhiều loại chất thải.
-                    Điểm dự đoán không phải tỷ lệ
-                    thành phần rác trong ảnh.
-                </p>
-
-                <p class="candidate-note">
-                    Sau khi kiểm tra vật dụng,
-                    hãy đánh dấu ô xác nhận phía trên
-                    để tiếp tục sang EcoImpact
-                    và EcoSolution.
-                </p>
-
-            </section>
-
-        `;
-    }
-
-
     // =================================================
     // CAP NHAT HO SO KHOA HOC
     // =================================================
@@ -195,9 +39,6 @@
             'result ' + d.tone;
 
         $('scan-result').innerHTML =
-
-            candidateHTML() +
-
             profiles.render({
 
                 x,
@@ -231,58 +72,6 @@
 
         $('scan-accept').value = 'unknown';
     };
-
-
-    // =================================================
-    // CHUYEN DOI GIUA CAC NHOM TIEM NANG
-    // =================================================
-
-    $('scan-result').addEventListener(
-        'click',
-        event => {
-
-            const button = event.target.closest(
-                '[data-candidate]'
-            );
-
-            if (!button) return;
-
-            const id = button.dataset.candidate;
-
-            if (
-                !last?.candidates?.some(
-                    c => c.id === id
-                )
-            ) {
-                return;
-            }
-
-            if ($('scan-item').value === id) {
-                return;
-            }
-
-            $('scan-item').value = id;
-
-            resetDetails();
-
-            $('scan-confirm').checked = false;
-
-            $('ai-message').textContent =
-                'Đang khám phá nhóm tiềm năng: ' +
-                item(id).name +
-                '. Cần kiểm tra và xác nhận.';
-
-            refresh();
-
-            $('scan-result').querySelector(
-                `[data-candidate="${id}"]`
-            )?.focus({
-                preventScroll: true
-            });
-        }
-    );
-
-
   
     const clearPrediction = () => {
 
@@ -458,12 +247,6 @@
                 mapped !== 'unknown'
             );
 
-
-            // Luu cac nhom co diem du doan tu 20%
-
-            const candidates = buildCandidates(p);
-
-
             // Luu ket qua nhan dien
 
             last = {
@@ -482,8 +265,7 @@
 
                 accepted,
 
-                candidates,
-
+        
                 predictions: p.map(x => ({
 
                     label: x.className,
@@ -552,21 +334,7 @@
 
                     '. Hãy kiểm tra và xác nhận.';
 
-            } else if (candidates.length) {
-
-                // Mac dinh xem nhom tiem nang cao nhat
-
-                $('scan-item').value =
-                    candidates[0].id;
-
-                $('ai-message').textContent =
-
-                    'AI chưa đủ căn cứ để kết luận. ' +
-
-                    'Hãy khám phá các nhóm chất thải ' +
-
-                    'tiềm năng và xác nhận nhóm phù hợp.';
-
+      
             } else {
 
                 $('scan-item').value = 'unknown';
