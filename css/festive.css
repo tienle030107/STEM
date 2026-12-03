@@ -1348,3 +1348,156 @@ footer {
         transform: none;
     }
 }
+
+/* ==========================================
+   TRANG CHU - MAU SAC NAM NHOM CHAT THAI
+   ========================================== */
+
+/* Khung bieu do tron */
+
+#home .waste-wheel-panel {
+    background: radial-gradient(
+        circle at center,
+        #fff9e9,
+        #f5e4bc
+    );
+
+    border: 1px solid #dec18a;
+    box-shadow: 0 8px 24px #9c763018;
+}
+
+#home .waste-wheel-panel .hint {
+    color: #796343;
+    font-size: 16px;
+}
+
+
+/* Khung khoa hoc vat lieu */
+
+#home .waste-info {
+    background: linear-gradient(
+        145deg,
+        #fff7e8,
+        #f4ebdc
+    );
+
+    border: 1px solid #ddc7a4;
+}
+
+#home .waste-info > .eyebrow {
+    color: #97601e;
+}
+
+#home .waste-info h2 {
+    color: #19372f;
+}
+
+
+/* 01. Chat thai thuc pham */
+
+#home .waste-row:nth-child(1) {
+    --group-color: #287344;
+    --group-bg: #ccebc4;
+    --group-border: #8fc18a;
+}
+
+
+/* 02. Rac nhua */
+
+#home .waste-row:nth-child(2) {
+    --group-color: #176689;
+    --group-bg: #c5e6fa;
+    --group-border: #8abfdf;
+}
+
+
+/* 03. Giay va bia carton */
+
+#home .waste-row:nth-child(3) {
+    --group-color: #97601e;
+    --group-bg: #ffe2af;
+    --group-border: #dfb778;
+}
+
+
+/* 04. Kim loai va thuy tinh */
+
+#home .waste-row:nth-child(4) {
+    --group-color: #4c657c;
+    --group-bg: #d8e4f0;
+    --group-border: #a3b9cc;
+}
+
+
+/* 05. Rac nguy hai va kho tai che */
+
+#home .waste-row:nth-child(5) {
+    --group-color: #a13c40;
+    --group-bg: #f9d0d0;
+    --group-border: #dd9699;
+}
+
+
+/* Dinh dang chung cua nam the */
+
+#home .waste-row {
+    background: var(--group-bg);
+
+    border: 1px solid var(--group-border);
+    border-left: 6px solid var(--group-color);
+
+    border-radius: 16px;
+
+    padding: 18px;
+    gap: 14px;
+
+    box-shadow: 0 4px 12px #00000008;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+/* O so thu tu */
+
+#home .waste-row .waste-number {
+    background: var(--group-color);
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* Tieu de va noi dung */
+
+#home .waste-row h3 {
+    color: var(--group-color);
+    font-size: 21px;
+    font-weight: 700;
+
+    margin: 0 0 7px;
+}
+
+#home .waste-row p {
+    color: #293e36;
+    font-size: 17px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* Hieu ung khi re chuot */
+
+@media (hover: hover)
+       and (prefers-reduced-motion: no-preference) {
+
+    #home .waste-row:hover {
+        transform: translateX(5px);
+
+        box-shadow:
+            0 8px 20px #00000015;
+    }
+}
