@@ -749,17 +749,6 @@ function render({
 
     const match =
         last && last.id === x.id && !unknown;
-
-    const candidate =
-        last?.accepted === false
-
-            ? last.candidates?.find(
-                c => c.id === x.id
-            )
-
-            : null;
-
-
     /* =========================================
        1. TRANG THAI DU DOAN AI
     ========================================= */
@@ -769,32 +758,9 @@ function render({
         ? E.fmt(last.score * 100, 1) + '%'
 
         : '—';
-
-
     let status;
 
-
-    if (candidate) {
-
-        status =
-
-            'Nhóm chất thải tiềm năng: ' +
-
-            E.fmt(candidate.score * 100, 1) +
-
-            '% – ' +
-
-            (
-                confirmed
-
-                    ? 'Đã được người dùng xác nhận.'
-
-                    : 'Chưa đủ căn cứ để kết luận.'
-            );
-
-
-    } else if (match) {
-
+ if (match) {
         status =
 
             'Điểm dự đoán AI: ' +
