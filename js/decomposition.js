@@ -500,9 +500,9 @@ let effects = '';
             x.group === 'paper'
         ) {
 
-            effects = Array.from(
-           length: Math.max(1, Math.round(s * 7 * factor))
-                (_, i) => `
+          effects = Array.from(
+    { length: Math.max(1, Math.round(s * 7 * factor)) },
+    (_, i) => `
                     <circle
                         cx="${140+i*17%80}"
                         cy="${83+i*19%40}"
@@ -518,8 +518,8 @@ let effects = '';
         else if (x.kind === 'plastic') {
 
             effects = Array.from(
-               length: Math.max(1, Math.round(s * 4 * factor))
-                (_, i) => `
+    { length: Math.max(1, Math.round(s * 4 * factor)) },
+    (_, i) => `
                     <path
                         d="M${130+i*19%90}
                            ${65+i*13%70}
@@ -535,9 +535,9 @@ let effects = '';
 
         else if (x.kind === 'metal') {
 
-            effects = Array.from(
-             	length: Math.max(1, Math.round(s * 6 * factor))
-                (_, i) => `
+          effects = Array.from(
+    { length: Math.max(1, Math.round(s * 6 * factor)) },
+    (_, i) => `
                     <circle
                         cx="${142+i*17%76}"
                         cy="${53+i*19%85}"
