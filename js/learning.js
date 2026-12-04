@@ -643,11 +643,11 @@
             // Kich hoat lai mo phong
             // va ho so khoa hoc Module 2.
 
-            $('decomp-item').dispatchEvent(
-                new Event('input', {
-                    bubbles: true
-                })
-            );
+           $('decomp-item').dispatchEvent(
+    new Event('change', {
+        bubbles: true
+    })
+);
 
             renderImpact();
 
