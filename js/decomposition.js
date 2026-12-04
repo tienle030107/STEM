@@ -597,7 +597,7 @@ let effects = '';
       font-size="9"
       font-weight="600"
       fill="#315b47">
-    ${esc(settingsLabel)}
+ ${settingsLabel}
 </text>
             <rect x="0" y="182"
                   width="360" height="28"
