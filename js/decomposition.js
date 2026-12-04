@@ -445,18 +445,63 @@ function draw(x, s, env) {
 
     // Cac dau hieu bien doi dinh tinh
 
-    let effects = '';
+    // Cac dau hieu bien doi dinh tinh
 
-    if (s > 0 && !groups[id]) {
+const moisture = $('decomp-moisture').value;
+const air = $('decomp-air').value;
+const light = $('decomp-light').value;
+const size = $('decomp-size').value;
+
+const organic = x.group === 'food' || x.group === 'paper';
+const plastic = x.group === 'plastic';
+const metal = x.kind === 'metal' || x.group === 'metal';
+
+// He so minh hoa dinh tinh, khong phai toc do phan huy thuc te
+let factor = 1;
+
+if (organic) {
+    factor *= moisture === 'dry' ? 0.35
+        : moisture === 'wet' ? 0.65 : 1;
+
+    if (air === 'no' || env === 'landfill') {
+        factor *= 0.7;
+    }
+} else if (plastic) {
+    factor *= light === 'low' ? 0.4 : 1;
+} else if (metal) {
+    factor *= moisture === 'dry' ? 0.4
+        : moisture === 'wet' ? 1.3 : 1;
+}
+
+if (size === 'small') {
+    factor *= 1.25;
+}
+
+const skyColor = moisture === 'wet'
+    ? '#cde7e8'
+    : moisture === 'dry'
+        ? '#f6e8cf'
+        : '#deede5';
+
+const settingsLabel = [
+    moisture === 'wet' ? 'Quá ẩm' :
+        moisture === 'dry' ? 'Khô' : 'Ẩm vừa',
+    air === 'no' ? 'Thiếu oxy' : 'Thông thoáng',
+    light === 'low' ? 'Ít sáng' : 'Có sáng',
+    size === 'small' ? 'Chia nhỏ' : 'Nguyên vẹn'
+].join(' · ');
+
+let effects = '';
+
+        if (s > 0) {
 
         if (
             x.group === 'food' ||
-            id === 'newspaper' ||
-            id === 'carton'
+            x.group === 'paper'
         ) {
 
             effects = Array.from(
-                {length: s * 7},
+           length: Math.max(1, Math.round(s * 7 * factor))
                 (_, i) => `
                     <circle
                         cx="${140+i*17%80}"
@@ -473,7 +518,7 @@ function draw(x, s, env) {
         else if (x.kind === 'plastic') {
 
             effects = Array.from(
-                {length: s * 4},
+               length: Math.max(1, Math.round(s * 4 * factor))
                 (_, i) => `
                     <path
                         d="M${130+i*19%90}
@@ -491,7 +536,7 @@ function draw(x, s, env) {
         else if (x.kind === 'metal') {
 
             effects = Array.from(
-                {length: s * 6},
+             	length: Math.max(1, Math.round(s * 6 * factor))
                 (_, i) => `
                     <circle
                         cx="${142+i*17%76}"
@@ -529,8 +574,8 @@ function draw(x, s, env) {
             aria-label="${esc(x.name)}"
         >
 
-            <rect width="360" height="210"
-                  rx="12" fill="#deede5"/>
+           <rect width="360" height="210"
+              rx="12" fill="${skyColor}"/>
 
             <path
                 d="M0 151 Q80 142 180 151
@@ -541,7 +586,19 @@ function draw(x, s, env) {
             ${object}
 
             ${effects}
+<rect x="12" y="5"
+      width="336" height="19"
+      rx="7"
+      fill="#ffffff"
+      fill-opacity=".85"/>
 
+<text x="180" y="18"
+      text-anchor="middle"
+      font-size="9"
+      font-weight="600"
+      fill="#315b47">
+    ${esc(settingsLabel)}
+</text>
             <rect x="0" y="182"
                   width="360" height="28"
                   fill="#e8f1e7"/>
@@ -1085,7 +1142,7 @@ function renderImpactKnowledge(x) {
             if (env === 'compost')
                 notes.push('Chỉ nguyên liệu phù hợp mới đưa vào đống ủ có quản lý.');
         }
-        else if (x.kind === 'plastic') {
+       else if (x.kind === 'plastic' || plastic) {
             phase = ['Vật dụng nhựa nguyên vẹn.', 'Phong hóa bề mặt có thể xảy ra.', 'Tác động môi trường có thể làm phân mảnh.', 'Hạt nhỏ có thể tiếp tục tồn lưu; không đồng nghĩa phân hủy hoàn toàn.'][s];
             notes.push($('decomp-light').value === 'high' ? 'Ánh sáng có thể góp phần phong hóa quang hóa.' : 'Thiếu ánh sáng có thể hạn chế phong hóa quang hóa.');
             if ($('decomp-size').value === 'small')
@@ -1093,7 +1150,7 @@ function renderImpactKnowledge(x) {
             if (env === 'compost')
                 notes.push('Không mặc định nhựa thường phân hủy trong compost.');
         }
-        else if (x.kind === 'metal') {
+        else if (x.kind === 'metal' || metal) {
             phase = ['Kim loại ban đầu.', 'Bề mặt có thể biến đổi.', 'Có thể hình thành sản phẩm ăn mòn.', 'Vật liệu và sản phẩm ăn mòn có thể tồn lưu.'][s];
             notes.push('Tốc độ phụ thuộc loại kim loại, nước và điều kiện hóa học.');
         }
@@ -1173,12 +1230,17 @@ if (
 
 if (x.id.startsWith('group_')) {
 
-    phase = 'Đang khám phá nhóm: ' + x.name;
+    phase = [
+        'Các vật dụng đại diện ở trạng thái ban đầu.',
+        'Một số vật dụng có thể bắt đầu biến đổi.',
+        'Quá trình biến đổi có thể tiếp diễn tùy điều kiện.',
+        'Vật liệu có thể biến đổi hoặc tồn lưu dài hạn.'
+    ][s];
 
     notes.push(
-        'Hình ảnh minh họa các vật dụng đại diện. '
-        + 'Chọn một vật dụng cụ thể để quan sát '
-        + 'cơ chế biến đổi chi tiết hơn.'
+        'Đây là mô phỏng định tính cho nhóm vật liệu. ' +
+        'Mỗi vật dụng có cơ chế biến đổi riêng, ' +
+        'không có tốc độ phân hủy chung.'
     );
 
 }
@@ -1200,7 +1262,24 @@ if (x.id.startsWith('group_')) {
         };
     }
     E.options('decomp-item', data.items, 'bottle');
-    E.on(['decomp-item', 'decomp-env', 'decomp-moisture', 'decomp-air', 'decomp-light', 'decomp-size', 'decomp-stage'], 'input', render);
+E.on(['decomp-stage'], 'input', render);
+
+E.on([
+    'decomp-env',
+    'decomp-moisture',
+    'decomp-air',
+    'decomp-light',
+    'decomp-size'
+], 'change', () => {
+
+    // Chuyen sang giai doan minh hoa bien doi
+    // neu dang o trang thai ban dau
+    if ($('decomp-stage').value === '0') {
+        $('decomp-stage').value = '1';
+    }
+
+    render();
+});
     $('decomp-save').onclick = () => E.record('decomp', 'Thực nghiệm phân hủy', render(), item($('decomp-item').value).sources);
     $('timeline').innerHTML = E.bars(data.items.filter(x => x.days).sort((a, b) => a.days - b.days).map(x => ({
         label: x.name,
