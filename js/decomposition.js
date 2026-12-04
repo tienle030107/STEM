@@ -1142,7 +1142,7 @@ function renderImpactKnowledge(x) {
             if (env === 'compost')
                 notes.push('Chỉ nguyên liệu phù hợp mới đưa vào đống ủ có quản lý.');
         }
-       else if (x.kind === 'plastic' || plastic) {
+       else if (x.kind === 'plastic' || x.group === 'plastic') {
             phase = ['Vật dụng nhựa nguyên vẹn.', 'Phong hóa bề mặt có thể xảy ra.', 'Tác động môi trường có thể làm phân mảnh.', 'Hạt nhỏ có thể tiếp tục tồn lưu; không đồng nghĩa phân hủy hoàn toàn.'][s];
             notes.push($('decomp-light').value === 'high' ? 'Ánh sáng có thể góp phần phong hóa quang hóa.' : 'Thiếu ánh sáng có thể hạn chế phong hóa quang hóa.');
             if ($('decomp-size').value === 'small')
@@ -1150,7 +1150,7 @@ function renderImpactKnowledge(x) {
             if (env === 'compost')
                 notes.push('Không mặc định nhựa thường phân hủy trong compost.');
         }
-        else if (x.kind === 'metal' || metal) {
+       else if (x.kind === 'metal' || x.group === 'metal') {
             phase = ['Kim loại ban đầu.', 'Bề mặt có thể biến đổi.', 'Có thể hình thành sản phẩm ăn mòn.', 'Vật liệu và sản phẩm ăn mòn có thể tồn lưu.'][s];
             notes.push('Tốc độ phụ thuộc loại kim loại, nước và điều kiện hóa học.');
         }
