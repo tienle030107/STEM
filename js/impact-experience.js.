@@ -1,0 +1,228 @@
+
+/* EcoSort AI - EcoImpact animated visual experience
+   Add after decomposition.js and learning.js.
+   Scientific illustrations are qualitative, not a prediction of time or toxicity.
+*/
+(() => {
+    'use strict';
+    const E = window.ECO;
+    if (!E || !document.getElementById('decomp-art')) return;
+    const $ = id => document.getElementById(id);
+    const esc = E.esc;
+    const stages = ['Ban đầu', 'Biến đổi', 'Tiếp diễn', 'Dài hạn'];
+    const groupMeta = {
+        food: { emoji:'🍌', short:'CHẤT THẢI THỰC PHẨM', color:'#2a8557', pale:'#e6f6d9',
+            steps:['Thực phẩm vừa bị loại bỏ','Vi sinh vật có thể bắt đầu phân giải','Hợp chất hữu cơ tiếp tục biến đổi','Sản phẩm cuối phụ thuộc môi trường'],
+            hint:'Thiếu oxy có thể làm phát sinh methane trong điều kiện phân giải kỵ khí.' },
+        plastic: { emoji:'🧴', short:'RÁC NHỰA', color:'#137bad', pale:'#d9f1fc',
+            steps:['Vật dụng nhựa còn nguyên dạng','Ánh sáng và tác động môi trường gây phong hóa','Bề mặt có thể nứt hoặc phân mảnh','Các mảnh nhỏ có thể tiếp tục tồn lưu'],
+            hint:'Phân mảnh thành vi nhựa không có nghĩa là nhựa đã phân hủy hoàn toàn.' },
+        paper: { emoji:'📦', short:'GIẤY VÀ BÌA CARTON', color:'#a66b2f', pale:'#fff0ce',
+            steps:['Sợi giấy còn nguyên cấu trúc','Giấy có thể hút ẩm và mềm yếu','Cellulose có thể bị phân giải','Mức biến đổi tùy lớp phủ và điều kiện'],
+            hint:'Giấy có phủ nhựa hoặc dính bẩn có cơ chế, khả năng tái chế khác giấy thường.' },
+        metal: { emoji:'🥫', short:'KIM LOẠI VÀ THỦY TINH', color:'#517289', pale:'#e0edf5',
+            steps:['Lon và chai lọ ở trạng thái ban đầu','Kim loại có thể bắt đầu bị oxy hóa','Bề mặt kim loại có thể bị ăn mòn','Thủy tinh và vật liệu còn lại vẫn tồn lưu'],
+            hint:'Thủy tinh không phân hủy sinh học như chất hữu cơ; kim loại và thủy tinh không có một tốc độ phân hủy chung.' },
+        other: { emoji:'🔋', short:'NGUY HẠI / KHÓ TÁI CHẾ', color:'#b04a38', pale:'#ffebe1',
+            steps:['Nhận diện nhóm có thành phần đa dạng','Vỏ hoặc cấu trúc vật dụng có thể xuống cấp','Một số vật nguy hại có nguy cơ rò rỉ khi hỏng','Phân loại, thu gom và xử lý chuyên biệt'],
+            hint:'Không phải mọi rác khó tái chế đều nguy hại. Minh họa chỉ thể hiện nguy cơ có thể xảy ra, không khẳng định ảnh có chất độc.' }
+    };
+
+    function shape(group, stage, x) {
+        // For a specific selected item, switch the illustration rather than
+        // reusing the same generic picture for the whole waste category.
+        const icons = {
+            apple:'🍎', peel:'🍌', food:'🥗', leaf:'🍂',
+            bottle:'🧴', cup:'🥤', bag:'🛍️', foam:'🥡', basin:'🪣',
+            newspaper:'📰', carton:'📦', milk:'🧃',
+            can:'🥫', glass:'🍾', battery:'🔋',
+            electronics:'🔌', chemical:'🧪', mixed:'🗑️'
+        };
+        if (!x.id.startsWith('group_') && icons[x.id]) {
+            const dots = stage > 0 ? Array.from({length:stage*5}, (_,i) =>
+                `<circle class="ei-float" cx="${95+i*21%190}" cy="${68+i*17%105}"
+                  r="${2+i%3}" fill="${groupMeta[group].color}" opacity=".6"/>`
+            ).join('') : '';
+            const caution = group === 'other' && stage > 0
+                ? `<g class="ei-breathe"><path d="M261 85 L286 126 H236Z" fill="#f5c36d" stroke="#a65935" stroke-width="2"/>
+                   <text x="261" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#8b422b">!</text></g>`
+                : '';
+            return `<g class="ei-gently-move">
+                <circle cx="190" cy="120" r="78" fill="#fff" opacity=".65"/>
+                <circle cx="190" cy="120" r="72" fill="${groupMeta[group].pale}" stroke="${groupMeta[group].color}" stroke-width="2"/>
+                <text x="190" y="149" text-anchor="middle" font-size="89">${icons[x.id]}</text>
+            </g>${dots}${caution}
+            ${group==='other' && stage===3
+                ? '<rect x="105" y="179" width="170" height="27" rx="13" fill="#ffe2b7" stroke="#ad5c3c"/><text x="190" y="197" text-anchor="middle" font-size="12" font-weight="bold" fill="#87412a">THU GOM CHUYÊN BIỆT</text>'
+                : ''}`;
+        }
+        const more = stage > 0;
+        const late = stage > 1;
+        if (group === 'food') return `
+            <g class="ei-gently-move">
+              <path d="M103 153 Q103 98 132 66 L147 95 Q133 116 145 151 Q133 169 103 153" fill="#e8d092" stroke="#92724d" stroke-width="3"/>
+              <path d="M108 72 Q128 61 144 75" stroke="#bd5346" stroke-width="10" stroke-linecap="round"/>
+              <path d="M194 139 Q151 148 153 100 Q191 116 208 71 Q224 120 194 139Z" fill="#edbf4f" stroke="#ad8c37" stroke-width="3"/>
+              <path d="M162 107 Q190 138 204 88" stroke="#ffe896" stroke-width="5" fill="none"/>
+              <ellipse cx="260" cy="151" rx="47" ry="11" fill="#b8c5b8"/>
+              <ellipse cx="260" cy="145" rx="45" ry="12" fill="#faf2df"/>
+              <circle cx="275" cy="134" r="12" fill="#ce824f"/><path d="M235 138 l11 -10 13 9" fill="#72985a"/>
+            </g>
+            ${more ? `<g class="ei-float" fill="#9a714d" opacity=".7">${Array.from({length:4+stage*3},(_,i)=>`<circle cx="${90+i*23%210}" cy="${94+i*13%72}" r="${2+stage%3}"/>`).join('')}</g>` : ''}
+            ${late ? '<g class="ei-breathe" fill="#9ec768" opacity=".8"><circle cx="220" cy="85" r="5"/><circle cx="247" cy="66" r="4"/><circle cx="267" cy="93" r="3"/></g>' : ''}`;
+        if (group === 'plastic') return `
+            <g class="ei-gently-move">
+              <rect x="154" y="53" width="51" height="17" rx="4" fill="#2d89ab"/>
+              <path d="M153 69 H206 V83 Q228 91 228 111 V168 Q226 176 216 176 H142 Q132 176 132 166 V111 Q132 91 153 83Z" fill="#b3e2ee" fill-opacity=".85" stroke="#2786a1" stroke-width="4"/>
+              <rect x="134" y="120" width="92" height="29" rx="3" fill="#eaf7f7"/>
+              <path d="M146 101 L155 96" stroke="white" stroke-width="5" opacity=".7"/>
+            </g>
+            ${more ? `<g stroke="#227b9a" stroke-width="2.5" fill="none"><path d="M165 130 l11 13 -8 12"/><path d="M190 110 l-9 15 16 15"/></g>` : ''}
+            ${late ? `<g class="ei-float" fill="#158ac0">${Array.from({length:stage*5},(_,i)=>`<circle cx="${237+i*17%84}" cy="${106+i*19%75}" r="${2+i%2}"/>`).join('')}</g>` : ''}`;
+        if (group === 'paper') return `
+            <g class="ei-gently-move">
+              <path d="M102 99 L181 65 L265 99 L183 136Z" fill="#d8b487" stroke="#a67543" stroke-width="3"/>
+              <path d="M102 99 L183 136 V183 L102 150Z" fill="#bc8b55" stroke="#9c754f" stroke-width="3"/>
+              <path d="M183 136 L265 99 V150 L183 183Z" fill="#d2a26d" stroke="#9c754f" stroke-width="3"/>
+              <path d="M143 80 L224 113" stroke="#f2d7a6" stroke-width="12"/>
+            </g>
+            ${more ? `<g class="ei-float" stroke="#9d784e" stroke-width="2" opacity=".85"><path d="M121 120 l18 5 m-3 11 l15 6 m65 2 l17 -9 m-12 19 l14 -8"/></g>` : ''}
+            ${late ? `<g fill="#e9c696" class="ei-breathe">${Array.from({length:6+stage*2},(_,i)=>`<rect x="${106+i*17%145}" y="${154+i*7%32}" width="8" height="3" transform="rotate(${i*23} ${106+i*17%145} ${154+i*7%32})"/>`).join('')}</g>` : ''}`;
+        if (group === 'metal') return `
+            <g class="ei-gently-move">
+              <rect x="75" y="84" width="91" height="93" rx="10" fill="#a7b5c0" stroke="#526a75" stroke-width="3"/>
+              <ellipse cx="120" cy="84" rx="46" ry="11" fill="#e5eef1" stroke="#526a75" stroke-width="3"/>
+              <ellipse cx="120" cy="84" rx="15" ry="5" fill="#82949c"/>
+              <rect x="77" y="114" width="87" height="38" fill="#75a4a1"/>
+              <path d="M239 66 H269 V93 Q285 103 285 128 V172 Q285 178 276 178 H232 Q223 178 223 172 V128 Q223 103 239 93Z" fill="#b2e2cf" fill-opacity=".65" stroke="#4b8978" stroke-width="3"/>
+              <path d="M232 123 V164" stroke="#effffb" stroke-width="7" opacity=".7"/>
+            </g>
+            ${more ? `<g class="ei-breathe" fill="#ac7646" opacity=".83">${Array.from({length:stage*5},(_,i)=>`<circle cx="${80+i*13%75}" cy="${112+i*19%53}" r="${2+i%3}"/>`).join('')}</g>` : ''}
+            ${late ? '<path d="M232 108 l7 9 -6 11" stroke="white" stroke-width="2" opacity=".65" fill="none"/>' : ''}`;
+        return `
+            <g class="ei-gently-move">
+              <rect x="91" y="79" width="76" height="103" rx="8" fill="#47645d" stroke="#253f3b" stroke-width="3"/>
+              <rect x="112" y="69" width="34" height="12" rx="3" fill="#879ba0"/>
+              <rect x="93" y="94" width="72" height="34" fill="#c8a465"/>
+              <text x="129" y="118" text-anchor="middle" font-size="23" font-weight="bold" fill="#fff">+</text>
+              <text x="129" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">PIN</text>
+              <rect x="215" y="92" width="98" height="82" rx="5" fill="#4e9166" stroke="#2d6648" stroke-width="3"/>
+              <rect x="247" y="116" width="33" height="29" fill="#355e4b"/>
+              <path d="M228 106 H249 M228 128 H245 M280 128 H302 M266 145 V164" stroke="#d0b672" stroke-width="3"/>
+            </g>
+            ${more ? `<g class="ei-breathe"><path d="M174 125 l17 -28 17 28Z" fill="#f4bd62" stroke="#9f5b23" stroke-width="2"/><text x="191" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#763c24">!</text></g>` : ''}
+            ${late ? `<g class="ei-float" stroke="#ac5344" stroke-width="2" fill="none" stroke-dasharray="4 4"><path d="M176 153 Q199 160 206 176"/><path d="M181 174 Q204 190 226 191"/></g>` : ''}
+            ${stage === 3 ? '<rect x="183" y="164" width="155" height="30" rx="15" fill="#ffdfad" stroke="#b45b3f"/><text x="260" y="184" text-anchor="middle" font-size="12" font-weight="bold" fill="#87412a">THU GOM RIÊNG</text>' : ''}`;
+    }
+
+    function scene(group, stage, settings, x) {
+        const m = groupMeta[group];
+        const ground = ({soil:'#b79e7c',sea:'#8ac4d8',landfill:'#8c8374',compost:'#987849'})[settings.env] || '#b79e7c';
+        const sky = settings.moisture === 'wet' ? '#d6eaf1' : settings.moisture === 'dry' ? '#fff0d8' : '#e6f2e8';
+        const sun = settings.light === 'high' ? '<circle cx="327" cy="49" r="17" fill="#f5d37c" class="ei-breathe"/>' : '<path d="M310 35 Q324 27 337 35" stroke="#809eaf" stroke-width="5" fill="none"/>';
+        const drops = settings.moisture === 'wet' ? '<g fill="#5db0c9" class="ei-float"><path d="M32 75 q-9 14 0 20 q9 -6 0 -20"/><path d="M58 103 q-8 12 0 18 q8 -6 0 -18"/></g>' : '';
+        const airflow = settings.air === 'yes' ? '<g class="ei-drift" fill="none" stroke="#71bba5" stroke-width="3" opacity=".8"><path d="M30 63 q22 -15 48 -2"/><path d="M283 81 q17 -10 47 0"/></g>' : '<g opacity=".7"><circle cx="52" cy="56" r="14" fill="none" stroke="#b2796c" stroke-dasharray="3 4"/><path d="M43 65 l18 -18" stroke="#b2796c" stroke-width="3"/></g>';
+        const debris = stage>1 && group!=='other' ? Array.from({length:5+stage*3},(_,i)=>`<circle class="ei-float" cx="${32+i*31%315}" cy="${171+i*11%43}" r="${1+i%2}" fill="${m.color}" opacity=".5"/>`).join('') : '';
+        return `<svg class="ei-svg" viewBox="0 0 380 235" role="img" aria-label="Minh họa định tính giai đoạn ${esc(stages[stage])} của ${esc(x.name)}">
+            <rect width="380" height="235" rx="19" fill="${sky}" />
+            ${sun}${drops}${airflow}
+            <path d="M0 179 Q100 162 196 180 T380 176 V220 H0Z" fill="${ground}" opacity=".94"/>
+            ${shape(group,stage,x)}${debris}
+            <rect x="0" y="216" width="380" height="19" rx="4" fill="${m.color}"/>
+            <text x="190" y="230" text-anchor="middle" fill="white" font-size="11.5" font-weight="bold">${esc(stages[stage].toUpperCase())} · MÔ PHỎNG ĐỊNH TÍNH</text>
+        </svg>`;
+    }
+
+    const css = `
+        #decomp-art:has(.ei-exp){padding:12px;display:block;overflow:visible;}
+        #decomp-art .ei-exp{width:100%;font-family:inherit;text-align:left;color:#254038;}
+        .ei-exp *{box-sizing:border-box;}
+        .ei-exp .ei-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;}
+        .ei-exp .ei-head strong{font-size:15px;line-height:1.35;}
+        .ei-exp .ei-status{border:1px solid var(--ei-color);color:var(--ei-color);background:var(--ei-pale);border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;}
+        .ei-exp .ei-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;}
+        .ei-exp .ei-card{background:#fffdf7;border:1px solid #dfdbcc;border-radius:15px;padding:8px;min-width:0;}
+        .ei-exp .ei-card img{width:100%;height:205px;object-fit:contain;display:block;border-radius:10px;background:#f3f7f4;}
+        .ei-exp .ei-placeholder{display:grid;place-items:center;min-height:205px;background:linear-gradient(145deg,var(--ei-pale),#fff);border-radius:10px;gap:5px;padding:14px;text-align:center;}
+        .ei-exp .ei-placeholder span{font-size:48px;}
+        .ei-exp .ei-placeholder small{font-size:12px;color:#537466;}
+        .ei-exp .ei-svg{width:100%;height:205px;display:block;overflow:visible;}
+        .ei-exp figcaption{margin-top:7px;font-size:11px;font-weight:750;color:#536a60;text-align:center;line-height:1.4;}
+        .ei-exp figure{margin:0;min-width:0;}
+        .ei-exp .ei-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0;}
+        .ei-exp .ei-flow-item{padding:8px 4px;border:1px solid #cbd9cf;background:#f7faf6;border-radius:9px;text-align:center;font-size:10px;line-height:1.3;color:#5c7569;}
+        .ei-exp .ei-flow-item strong{display:block;font-size:13px;margin-bottom:3px;}
+        .ei-exp .ei-flow-item.is-active{background:var(--ei-pale);border:2px solid var(--ei-color);color:var(--ei-color);font-weight:800;}
+        .ei-exp .ei-explain{background:var(--ei-pale);border-left:4px solid var(--ei-color);padding:12px 13px;border-radius:12px;line-height:1.55;font-size:13px;}
+        .ei-exp .ei-explain strong{display:block;margin-bottom:4px;color:var(--ei-color);font-size:14px;}
+        .ei-exp .ei-explain p{margin:4px 0;}
+        .ei-exp .ei-conditions{margin-top:9px;font-size:11px;line-height:1.5;color:#4a665c;}
+        .ei-exp .ei-safe{margin:7px 0 0;font-size:11px;color:#825338;}
+        .ei-gently-move{transform-origin:center;animation:eiBreathe 4.5s ease-in-out infinite;}
+        .ei-breathe{transform-origin:center;animation:eiBreathe 2.2s ease-in-out infinite;}
+        .ei-float{animation:eiFloat 3.2s ease-in-out infinite alternate;}
+        .ei-drift{animation:eiDrift 3.8s ease-in-out infinite alternate;}
+        @keyframes eiBreathe{0%,100%{opacity:.95;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+        @keyframes eiFloat{from{opacity:.4;transform:translateY(3px)}to{opacity:.9;transform:translateY(-6px)}}
+        @keyframes eiDrift{from{opacity:.3;transform:translateX(-5px)}to{opacity:.85;transform:translateX(8px)}}
+        @media(max-width:560px){.ei-exp .ei-grid{grid-template-columns:1fr}.ei-exp .ei-svg,.ei-exp .ei-card img,.ei-exp .ei-placeholder{height:180px;min-height:180px}}
+        @media(prefers-reduced-motion:reduce){.ei-exp *{animation:none!important;transition:none!important}}
+    `;
+    if (!document.getElementById('ei-experience-style')) {
+        const el=document.createElement('style');el.id='ei-experience-style';el.textContent=css;document.head.appendChild(el);
+    }
+
+    function renderExperience() {
+        const art=$('decomp-art');const sel=$('decomp-item');
+        if (!art || !sel) return;
+        const x=E.item(sel.value);
+        if (!x || x.id==='unknown' || !groupMeta[x.group]) return;
+        const stage=Math.max(0,Math.min(3,Number($('decomp-stage')?.value)||0));
+        const settings={env:$('decomp-env').value,moisture:$('decomp-moisture').value,air:$('decomp-air').value,light:$('decomp-light').value,size:$('decomp-size').value};
+        const meta=groupMeta[x.group];
+        const scan=E.scan?.getLast?.();
+        const scanImg=$('scan-preview')?.querySelector('img');
+        const scanItem=scan?.id ? E.item(scan.id) : null;
+        const showPhoto=Boolean(scan?.accepted&&scanItem?.group===x.group&&scanImg?.src);
+        const photo=showPhoto?`<img src="${esc(scanImg.src)}" alt="Ảnh thật đã tải lên tại EcoScan">`:`<div class="ei-placeholder"><span>${meta.emoji}</span><small>Chọn ảnh và nhận diện ở EcoScan để xem ảnh thực tế tại đây</small></div>`;
+        const photoCaption=showPhoto?`Ảnh từ EcoScan · ${esc(scanItem.name)}`:'Hình đại diện của nhóm vật liệu';
+        const note=[];
+        if(x.group==='food'||x.group==='paper'){
+            if(settings.moisture==='dry')note.push('Ít ẩm có thể hạn chế hoạt động vi sinh vật.');
+            if(settings.moisture==='wet')note.push('Quá ẩm có thể làm giảm thông khí.');
+            if(settings.air==='no'||settings.env==='landfill')note.push('Thiếu oxy có thể thay đổi con đường phân giải.');
+        }else if(x.group==='plastic'){
+            note.push(settings.light==='high'?'Ánh sáng có thể góp phần phong hóa bề mặt.':'Ít ánh sáng hạn chế tác động quang hóa.');
+        }else if(x.group==='metal'){
+            note.push(settings.moisture==='wet'?'Nước có thể ảnh hưởng quá trình ăn mòn một số kim loại.':'Tốc độ ăn mòn phụ thuộc vật liệu và môi trường.');
+        }else{
+            note.push('Không thể suy ra chất độc hay mức rò rỉ từ một ảnh nhận diện nhóm.');
+        }
+        if(settings.size==='small'&&x.group!=='other')note.push('Chia nhỏ có thể làm tăng diện tích tiếp xúc, không xác định số ngày phân hủy.');
+        const labels=[
+            $('decomp-env').selectedOptions?.[0]?.text||settings.env,
+            $('decomp-moisture').selectedOptions?.[0]?.text||settings.moisture,
+            $('decomp-air').selectedOptions?.[0]?.text||settings.air,
+            $('decomp-light').selectedOptions?.[0]?.text||settings.light,
+            $('decomp-size').selectedOptions?.[0]?.text||settings.size
+        ];
+        art.innerHTML=`<section class="ei-exp" style="--ei-color:${meta.color};--ei-pale:${meta.pale}" aria-label="Trực quan hóa EcoImpact">
+            <div class="ei-head"><strong>${meta.emoji} ${esc(x.name)}</strong><span class="ei-status">${esc(stages[stage])}</span></div>
+            <div class="ei-grid">
+                <figure class="ei-card">${photo}<figcaption>${photoCaption}</figcaption></figure>
+                <figure class="ei-card">${scene(x.group,stage,settings,x)}<figcaption>Minh họa biến đổi theo giai đoạn · Không phải ảnh AI dự báo</figcaption></figure>
+            </div>
+            <div class="ei-flow" aria-label="Bốn giai đoạn quan sát">
+                ${stages.map((name,i)=>`<div class="ei-flow-item ${stage===i?'is-active':''}"><strong>0${i+1}</strong>${esc(name)}</div>`).join('')}
+            </div>
+            <div class="ei-explain"><strong>${esc(meta.steps[stage])}</strong><p>${esc(note.join(' ')||meta.hint)}</p><p>${esc(meta.hint)}</p></div>
+            <div class="ei-conditions"><strong>Điều kiện đang chọn:</strong> ${esc(labels.join(' · '))}</div>
+            ${x.group==='other'?'<p class="ei-safe">⚠️ Không tháo pin hoặc rác điện tử để làm thí nghiệm. Minh họa là các nguy cơ có thể xảy ra và cách thu gom an toàn.</p>':''}
+        </section>`;
+    }
+    const events=['decomp-item','decomp-env','decomp-moisture','decomp-air','decomp-light','decomp-size','decomp-stage'];
+    for(const id of events){const el=$(id);if(el){el.addEventListener('input',renderExperience);el.addEventListener('change',renderExperience);}}
+    document.addEventListener('eco:scan-updated',renderExperience);
+    window.addEventListener('hashchange',()=>{if(location.hash==='#decomp')renderExperience();});
+    renderExperience();
+})();
