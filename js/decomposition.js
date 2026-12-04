@@ -1244,7 +1244,80 @@ if (x.id.startsWith('group_')) {
     );
 
 }
-        $('decomp-art').innerHTML = draw(x, s, env);
+// Lay anh that va ket qua nhan dien tu EcoScan
+const aiResult = E.scan?.getLast?.();
+
+const scanPhoto = $('scan-preview')?.querySelector('img');
+
+// Chi hien thi anh neu nhom dang mo trung voi AI
+const matchingPhoto = Boolean(
+    aiResult?.accepted &&
+    aiResult.id === x.id &&
+    scanPhoto?.src
+);
+
+const simulation = draw(x, s, env);
+
+if (matchingPhoto) {
+
+    $('decomp-art').innerHTML = `
+        <div style="
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            align-items: start;
+            width: 100%;
+        ">
+
+            <figure style="margin:0; min-width:0; width:100%;">
+
+                <img
+                    src="${esc(scanPhoto.src)}"
+                    alt="Ảnh chất thải từ EcoScan"
+                    style="
+                        width:100%;
+                        height:215px;
+                        object-fit:contain;
+                        background:#ffffff;
+                        border-radius:12px;
+                        display:block;
+                    "
+                >
+
+                <figcaption style="
+                    font-size:13px;
+                    font-weight:700;
+                    margin-top:8px;
+                ">
+                    Ảnh thực tế từ EcoScan
+                </figcaption>
+
+            </figure>
+
+            <figure style="margin:0; min-width:0; width:100%;">
+
+                ${simulation}
+
+                <figcaption style="
+                    font-size:13px;
+                    font-weight:700;
+                    margin-top:8px;
+                ">
+                    Minh họa biến đổi theo điều kiện
+                </figcaption>
+
+            </figure>
+
+        </div>
+    `;
+
+} else {
+
+    // Khong gan nham anh AI cho mot vat dung khac
+    $('decomp-art').innerHTML = simulation;
+
+}
         $('stage-label').textContent = stages[s];
         $('decomp-result').innerHTML = `<h3>${esc(phase)}</h3><div class="notice">${notes.map(esc).join(' ') || 'Môi trường và thành phần quyết định quá trình biến đổi.'}</div><p><b>Mốc tham khảo:</b> ${esc(x.time)}</p>${x.context && env !== x.context ? '<p class="hint">Mốc trên không áp dụng cho môi trường vừa chọn.</p>' : ''}${E.sources(x.sources)}`;
         return {
