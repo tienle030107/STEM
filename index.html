@@ -505,8 +505,17 @@
         Thư mục mô hình Teachable Machine (URL hoặc ./model/)
        </label>
 <input id="model-url"
-       placeholder="https://teachablemachine.withgoogle.com/models/.../"
-       value="https://teachablemachine.withgoogle.com/models/kucAu2OCp/"/>
+       type="text"
+       value="https://teachablemachine.withgoogle.com/models/kucAu2OCp/"
+       readonly
+       tabindex="-1"
+       style="
+           background: #e5f0eb;
+           color: #235745;
+           font-weight: 600;
+           cursor: default;
+           pointer-events: none;
+       "/>
 <div class="actions">
 <button class="btn primary" id="load-model">
          Nạp mô hình
